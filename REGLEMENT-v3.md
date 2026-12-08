@@ -45,7 +45,7 @@ Puissance 4 standard, grille 7 × 6. Les règles ci-dessous s'y ajoutent.
 
 **Déclenchement :** À `FIN_DE_TOUR`, juste après le changement de joueur ; la pose du gris n'est pas un coup et n'est pas ajoutée à `coups`.
 
-**Cas limite :** Si la colonne prévue est pleine, le gris va dans la colonne suivante de la séquence, et si les colonnes 1, 3 et 5 sont pleines, aucun gris n'est posé. Le k-ième gris (après le coup n° 15·k) vise toujours la colonne `[1, 3, 5][(k-1) % 3]`. **(v2)** Un gris non posé ne décale pas la séquence : le suivant garde sa colonne prévue (Q3, cas 34). Si le coup n° 15·k fait gagner ou perdre, la partie est finie et aucun gris n'est posé (Q8, cas 31).
+**Cas limite :** Si la colonne prévue est pleine, le gris va dans la colonne suivante de la séquence, et si les colonnes 1, 3 et 5 sont pleines, aucun gris n'est posé. Le k-ième gris (après le coup n° 15·k) vise toujours la colonne `[1, 3, 5][(k-1) % 3]`. **(v2)** Un gris non posé ne décale pas la séquence : le suivant garde sa colonne prévue (Q3, cas 34). Si le coup n° 15·k fait gagner ou perdre, la partie est finie et aucun gris n'est posé (Q8, cas 31). (v3) Dans la séquence, la colonne qui suit la colonne 5 est la colonne 1.
 
 **Interagit avec :** gravité, Règle 1, Règle 3, Règle 4, Règle 5
 
@@ -207,4 +207,4 @@ Les suites longues des questions Q2, Q3 et Q6 (`V84`, `P60`, `N53`) sont recopi�
 | Interactions déclarées | Deux lignes ajoutées (limite de 84 coups, colonnes 1, 3, 5 pleines) ; renvois aux cas pour les autres ; précision géométrique pour « 4 et 5 ». | Q2, Q3 ; cas 36 |
 | Exemples de référence | Quatre exemples ajoutés. | Cas 28, 30, 31, 32 |
 
-Interactions déclarées encore sans cas de recette dédié (décisions de la v1 conservées) : « 2 et 3/4/5 » (gris au milieu d'un motif ; arrivée d'un gris qui remplit la dernière case), « 4 et base » (un alignement de 4 et un autre de 5 au même coup) et la variante nulle de « 5 et pose » (le poseur gagne aussi).
+(v3) Toutes les interactions déclarées ont au moins un cas de recette : voir le tableau de couverture de RECETTE.md (cas 37 à 43).
