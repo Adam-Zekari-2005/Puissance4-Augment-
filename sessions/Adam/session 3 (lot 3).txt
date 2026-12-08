@@ -1,0 +1,71 @@
+﻿Lis A AGENTS.md, SUIVI.md, REGLEMENT-v1.md, moteur.py et regles.py
+C’est le lot 3 donc l’interface terminal, sur ma branche adam fais la première étape dans jeu.py : afficher la grille avec les colonnes numérotées de 0 à 6, les jetons X, O et G, le joueur qui doit jouer et le numéro du tour
+Réutilise l’état du moteur sans toucher au moteur, aux règles ni au règlement. Après vérifie l’affichage, relance les tests existants et note tout dans SUIVI.md. La saisie et la boucle de partie on les fera après
+
+
+J'ai réalisé la première étape du lot 3 dans jeu.py : l'affichage terminal de l'état d'une partie.
+
+Lance cette commande depuis le dossier du projet :
+
+python -B jeu.py
+
+Le programme affiche la grille initiale :
+
+  0 1 2 3 4 5 6
+| . . . . . . . |
+| . . . . . . . |
+| . . . . . . . |
+| . . . . . . . |
+| . . . . . . . |
+| . . . . . . . |
+Légende : . vide, X et O joueurs, G jeton gris
+Tour 1 — au joueur X de jouer.
+
+La fonction afficher_grille(etat) lit les dimensions, la grille, le joueur, le tour et l'indicateur de fin dans l'état fourni par le moteur. Elle ne modifie pas cet état et ne réimplémente aucune règle.
+
+Les lignes sont affichées dans leur ordre : la ligne 0 reste en haut. Une case vide, représentée par None dans le moteur, apparaît sous la forme d'un point. Les jetons X, O et G sont affichés tels quels. Les numéros des colonnes sont construits à partir du nombre de colonnes de l'état.
+
+Pendant une partie, l'affichage indique le tour et le joueur qui doit jouer. Si etat['fini'] vaut True, il affiche « Partie terminée. » sans annoncer un prochain joueur. À cette étape, il n'annonce pas encore le gagnant.
+
+Le lancement direct de jeu.py appelle nouvelle_partie(), puis afficher_grille(). Importer le fichier ne lance pas l'affichage, grâce au bloc if __name__ == '__main__'.
+
+Fichiers concernés :
+
+- jeu.py : création de la fonction afficher_grille(etat) et du lancement affichant une grille initiale.
+- SUIVI.md : ajout d'une entrée sur la première étape du lot 3, les vérifications réalisées et les points restant ouverts.
+
+J'ai exécuté :
+
+python -B jeu.py
+python -B test_socle.py moteur
+python -B test_reglement.py
+
+Résultats des suites existantes :
+
+16/16 tests du socle passent
+21/21 tests du reglement passent
+
+J'ai également exécuté un contrôle en mémoire de l'affichage sur quatre états construits avec le moteur et les cinq règles :
+
+- Une partie vide : six lignes, colonnes 0 à 6, tour 1 et joueur X.
+- La suite [0,0] : O au-dessus de X dans la colonne 0, pour vérifier l'ordre des lignes.
+- La suite [0,0,0,0,0,0,6,6,6,6,6,6,2,2,2] : présence du jeton gris après le quinzième coup, avec la ligne du bas affichée sous la forme « | X G X . . . X | ».
+- La suite [0,6,1,6,0,5,1] : état terminé après une victoire par carré, sans message invitant le joueur suivant à jouer.
+
+Pour chaque état, le contrôle a capturé la sortie de l'affichage et comparé l'état à une copie réalisée avant l'appel. Les quatre états sont restés inchangés.
+
+Résultat du contrôle :
+
+Affichage : 4 états vérifiés, état préservé.
+
+La première version de ce contrôle contenait une ligne du bas attendue incorrecte pour la suite de quinze coups. J'ai corrigé cette attente après relecture de la suite, puis relancé le contrôle avec succès. Le moteur n'a pas été modifié pour faire passer cette vérification. Cet incident est conservé dans SUIVI.md.
+
+Le contrôle git diff --check ne signale aucune erreur. Aucun fichier de test existant n'a été modifié et aucun fichier de test supplémentaire n'a été ajouté : le contrôle d'affichage a été exécuté en mémoire. Les 26 cas de recette n'ont pas été réexécutés pendant cette étape.
+
+Le travail a été réalisé sur adam. moteur.py, regles.py, REGLEMENT-v1.md et RECETTE.md sont restés inchangés.
+
+Cette livraison concerne uniquement l'affichage. Il reste à ajouter la saisie des poses et des Pop out, le refus des entrées incorrectes et des coups illégaux, la boucle permettant de jouer une partie entière et l'annonce du résultat via gagnant().
+
+Les messages de déclenchement restent aussi à traiter : le contrat existant ne fournit pas de journal d'événements. La proposition consignée dans SUIVI.md est de discuter avec le groupe d'une fonction de diagnostic côté moteur/règles, sans changer les signatures ni les champs imposés. Cette fonction n'a pas été ajoutée pendant cette étape.
+
+

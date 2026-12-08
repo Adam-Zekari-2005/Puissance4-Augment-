@@ -1,0 +1,194 @@
+Lis AGENTS.md, SUIVI.md, REGLEMENT-v2.md, moteur.py, regles.py et jeu.py
+Je veux que tu fasses les outils du lot 4 dans le jeu terminal donc un mode contre un adversaire qui joue au hasard parmi coups_possibles, un historique des coups qu’on peut afficher et copier et un mode où on peut saisir une liste de coups pour retrouver le même état avec rejouer(coups, REGLES)
+Réutilise le moteur existant et garde les cinq règles actives. Après vérifie les nouvelles fonctionnalités et relance les tests existants et explique moi les fichiers modifiés et montre les résultats du terminal
+
+
+Je commence par le lot 4 : choix du mode de jeu, historique copiable et rejeu depuis le terminal. Ensuite, je vérifierai ces fonctions et les tests existants.
+
+Le lot 4 est fait. J’ai modifié jeu.py pour ajouter le menu, l’adversaire aléatoire et les outils d’historique et de rejeu.
+
+Lance python jeu.py. Le menu propose :
+
+1 — Deux joueurs
+2 — Contre l’ordinateur
+3 — Rejouer une liste de coups
+q — Quitter
+
+En mode ordinateur, tu joues X et l’ordinateur joue O. Son coup est choisi avec random.choice(coups_possibles(etat)), donc il peut aussi retirer un jeton lorsque le moteur l’autorise.
+
+Pendant une partie, h affiche l’historique sans jouer de coup. La liste est également affichée à la fin ou lors d’une interruption. Tu peux la copier dans le mode 3, par exemple [0, 0, -1]. Le jeu appelle rejouer(coups, REGLES), puis affiche la grille reconstruite, le résultat et l’historique.
+
+La saisie de l’historique utilise json.loads. Les listes contenant des chaînes, des décimaux ou des booléens sont refusées. Si un coup est illégal, le jeu affiche le refus et demande une nouvelle liste.
+
+Fichiers concernés :
+
+- jeu.py : ajout d’afficher_historique, afficher_resultat, lire_historique,
+  rejouer_depuis_terminal et menu ; adaptation de saisir_coup et lancer_partie.
+- test_lot4.py : quatre tests pour les outils du terminal.
+- README.md : commandes et utilisation du menu.
+- SUIVI.md : changements réalisés et résultats des vérifications.
+
+J’ai exécuté :
+
+python -B -m unittest test_lot4 test_fin_partie -v
+python -B test_socle.py moteur
+python -B test_reglement.py
+
+Résultats affichés pour unittest :
+
+test_historique_sans_jouer_et_fin_de_partie (test_lot4.Lot4Tests.test_historique_sans_jouer_et_fin_de_partie) ... ok
+test_rejeu_refus_et_regles_actives (test_lot4.Lot4Tests.test_rejeu_refus_et_regles_actives) ... ok
+test_saisie_historique (test_lot4.Lot4Tests.test_saisie_historique) ... ok
+test_trente_parties_ordinateur_reproductibles (test_lot4.Lot4Tests.test_trente_parties_ordinateur_reproductibles) ... ok
+test_arret_avant_passage_de_main (test_fin_partie.FinPartieTests.test_arret_avant_passage_de_main) ... ok
+test_continuation_passe_la_main (test_fin_partie.FinPartieTests.test_continuation_passe_la_main) ... ok
+test_nul_fin_de_tour_passe_la_main (test_fin_partie.FinPartieTests.test_nul_fin_de_tour_passe_la_main) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.189s
+
+OK
+
+Bilans des deux autres suites :
+
+16/16 tests du socle passent
+21/21 tests du reglement passent
+
+Cela donne 44 tests réussis au total. Un des tests du lot 4 simule 30 parties complètes, puis vérifie que chaque historique redonne exactement le même état par rejeu. Ces 30 parties sont incluses dans ce test, elles ne s’ajoutent pas au total de 44.
+
+J’ai également lancé le jeu dans un processus séparé avec des entrées simulées : choix invalide au menu, rejeu de [0,0,-1], partie complète [0,6,1,6,0,5,1], puis q pour quitter. Le script a vérifié les historiques et le message « Le joueur X gagne ! ».
+
+Résultat du contrôle :
+
+Menu, rejeu, partie complete et sortie : OK
+
+Le jeu s’est terminé avec le code retour 0. git diff --check ne signale aucune erreur. Le moteur, les règles et les règlements sont inchangés. Je n’ai fait ni commit ni push à cette étape.
+
+
+------------------------------------------------------------
+
+Lis RECETTE.md et REGLEMENT-v2.md et complète les interactions encore
+sans cas dédié et écris les résultats attendus avant d’exécuter les nouveaux
+cas sur le moteur
+Passe ensuite toute la recette dans l’ordre et renseigne les observations
+réelles, les dates et les verdicts. Aussi conserve les traces des échecs précédents et indique quels cas couvrent chaque interaction déclarée et présente les
+résultats de la campagne
+
+
+Je passe à la recette : je vais compléter les interactions manquantes, écrire les attendus avant les essais, puis vérifier tous les cas et consigner les résultats.
+
+J’ai complété RECETTE.md avec sept cas supplémentaires. Le cahier contient maintenant 43 cas.
+
+Les nouveaux cas couvrent :
+
+37 — Gris dans un alignement et au centre d’un sandwich : O O G O O ne donne ni victoire ni défaite.
+38 — Gris dans un carré : trois O et un gris ne constituent pas un carré gagnant.
+39 — Gris remplissant la dernière case : la partie continue si le joueur suivant peut encore retirer un jeton.
+40 — Quatre et cinq jetons alignés au même coup : la défaite pour cinq alignés prime sur la victoire.
+41 — Double victoire après une pose complétant un sandwich adverse : match nul.
+42 — Sandwich vertical : il ne fait pas gagner.
+43 — Sandwich diagonal : il ne fait pas gagner.
+
+Pour trouver les suites manquantes, j’ai utilisé un script indépendant qui n’importe ni moteur.py ni regles.py. Les attendus viennent du règlement v2 et ont été écrits avant les essais sur le moteur. La suite du cas 41 existait déjà dans test_reglement.py ; je ne la présente pas comme une nouvelle découverte.
+
+Depuis le dossier DEV ia, j’ai exécuté :
+
+python -B tmp/recherche_recette.py
+python -B tmp/verifier_recette.py
+python -B tmp/consigner_recette.py
+
+La recherche a affiché :
+
+gris_carre 68
+quatre_cinq 74
+gris_motif 38
+diagonal 42
+vertical 32
+gris_plein 60
+games 13 found ['gris_carre', 'quatre_cinq', 'gris_motif', 'diagonal', 'vertical', 'gris_plein']
+
+Les nombres indiquent le nombre de coups des suites trouvées.
+
+J’ai ensuite exécuté les 43 cas dans l’ordre. Le contrôle vérifie les résultats attendus, les cases et motifs concernés, les préfixes utiles, les coups refusés, les compteurs, l’absence de modification des anciens états et l’égalité avec le rejeu. Le cas 03, sur une grille 3 × 1, est vérifié par appels à jouer, car rejouer initialise la grille standard.
+
+Voici le résumé des observations des nouveaux cas, issu des résultats de la campagne :
+
+Cas 37 : résultat None, fini=False, joueur X, 38 coups.
+Cas 38 : résultat None, fini=False, joueur X, 68 coups.
+Cas 39 : résultat None, fini=False, joueur X, 60 coups.
+Cas 40 : résultat X, fini=True, joueur O, 74 coups.
+Cas 41 : résultat nul, fini=True, joueur O, 56 coups.
+Cas 42 : résultat None, fini=False, joueur X, 32 coups.
+Cas 43 : résultat None, fini=False, joueur X, 42 coups.
+
+Bilan de la campagne : 43 cas conformes, aucun échec actuel. Les observations détaillées sont inscrites dans RECETTE.md et conservées dans tmp/resultats_recette.json.
+
+Le cas 39 est important : le gris remplit bien la dernière case, mais X possède encore des jetons sur la ligne du bas. Il peut donc effectuer un Pop out ; la grille pleine ne suffit pas à déclarer le match nul.
+
+J’ai conservé les observations des campagnes précédentes et ajouté celles du 20/11/2026. L’échec initial du cas 27 reste visible avec sa correction. Le cahier contient aussi un tableau reliant les 18 lignes d’interactions déclarées à leurs cas de recette.
+
+Le contrôle final de la structure du cahier a affiché :
+
+43 lignes, observations datees, verdicts et structure des tableaux : OK
+
+Une écriture via PowerShell avait remplacé des accents dans la nouvelle section ; j’ai corrigé l’encodage avant la livraison, sans changer le sens des attendus.
+
+Les résultats sont issus d’exécutions Python réelles et restent à relire par le groupe. Le moteur et les règles n’ont pas été modifiés pendant cette étape. Je n’ai fait ni commit ni push à ce stade.
+
+
+------------------------------------------------------------
+
+Rédige ECHECS.md avec trois erreurs réelles documentées dans le projet du coup pour chacune tu vas expliquer la demande, ce qui a été livré, comment l’erreur
+a été détectée et la précision à apporter à la demande
+et surtout appuie toi sur SUIVI.md et les anciennes versions Git (normalement tu peux voir) et pour les demandes
+reconstituées à partir des fichiers tu indiques qu’il s’agit de reconstitutions et non de citations des échanges originaux.
+
+
+Je vais compléter ECHECS.md à partir des anciennes versions et du suivi, en distinguant les faits vérifiables des demandes reconstituées.
+
+J’ai rédigé ECHECS.md avec trois incidents et les quatre rubriques demandées.
+
+Pour vérifier les faits, j’ai lu le suivi et comparé les anciennes versions avec :
+
+git diff 3e3bf44 9f8556d -- moteur.py
+git show 6995fc3:SUIVI.md
+
+Le premier incident concerne le passage de main avant la vérification de la victoire. L’ancien moteur indiquait O comme joueur après la suite [0,6,1,6,0,5,1], alors que X venait de gagner et que le règlement arrêtait le traitement avant FIN_DE_TOUR.
+
+Le diff confirme le déplacement du changement de joueur :
+
+-    nouvel["joueur"] = _adversaire(etat["joueur"])  # change apres CHAQUE coup accepte
+
+     # Hook 3 — APRES_COUP : la partie est-elle finie (victoire / defaite) ?
+     if _resultat_victoire(nouvel) is not None:
+         nouvel["fini"] = True
+         return nouvel
+
+-    # Hook 4 — FIN_DE_TOUR : la main est passee ; evenements automatiques (gris).
++    # Hook 4 — FIN_DE_TOUR : passage de main, puis evenements automatiques (gris).
++    nouvel["joueur"] = _adversaire(etat["joueur"])
+
+L’identification du dernier joueur a aussi été adaptée :
+
+-    a = _adversaire(etat["joueur"])  # le joueur qui vient de jouer
+-    b = etat["joueur"]
++    a = "X" if len(etat["coups"]) % 2 else "O"
++    b = _adversaire(a)
+
+Ce sont les corrections historiques visibles dans Git, pas de nouvelles modifications du moteur pendant la rédaction du document. La précision proposée dans la demande consiste à donner l’état terminal attendu et à imposer le passage de main uniquement si la partie continue.
+
+Le deuxième incident concerne une suite de test censée faire gagner O alors que X formait déjà un carré au coup précédent. Le moteur refusait correctement de continuer la partie. Le suivi indique que les coups de X ont été remplacés, sans modifier le moteur pour contourner ce refus.
+
+La suite corrigée présente dans test_fin_partie.py est :
+
+[6,0,6,1,4,0,3,1]
+
+La précision proposée consiste à vérifier que chaque préfixe reste en cours et que O gagne uniquement au dernier coup.
+
+Le troisième incident concerne une première rédaction affirmant que toutes les interactions étaient couvertes après le cas 36. La comparaison avec le règlement a montré plusieurs lacunes. Le suivi conserve explicitement cette erreur et sa correction.
+
+La précision proposée consiste à demander, pour chaque interaction, le numéro du cas correspondant et à signaler celles sans test, au lieu de conclure à partir du seul nombre de cas réussis.
+
+Dans chaque entrée, les demandes sont signalées comme reconstituées et les précisions comme rétrospectives.
+
+J’ai actualisé SUIVI.md. Le contrôle git diff --check ne signale aucune erreur. Aucun code du jeu n’a été modifié pendant cette rédaction.
