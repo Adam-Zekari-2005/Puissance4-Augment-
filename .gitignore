@@ -1,3 +1,4 @@
 *.[pP][dD][fF]
 __pycache__/
 *.py[cod]
+partie.json
