@@ -211,7 +211,7 @@ Les suites longues des questions Q2, Q3 et Q6 (`V84`, `P60`, `N53`) sont recopi�
 
 ## Changements depuis la v2
 
-**(v3)** Écarts connus au 08/12/2026 : aucun cas de recette en échec ; seule limite : les règles actives sont un réglage global (voir « Vérifier ce règlement »).
+**(v3)** Écarts connus au 08/12/2026 : aucun cas de recette en échec (vérifié le 08/12/2026 : 43/43 cas de `RECETTE.md` et 8/8 démonstrations de `QUESTIONS.md`, rejoués selon le mode d'emploi de `RECETTE.md` (cinq règles actives, sauf cas standard 01 à 03)) ; seule limite : les règles actives sont un réglage global (voir « Vérifier ce règlement »).
 
 | Où | Changement | Origine |
 |---|---|---|
@@ -221,4 +221,4 @@ Les suites longues des questions Q2, Q3 et Q6 (`V84`, `P60`, `N53`) sont recopi�
 | Règle 2, cas limite | Dans la séquence, la colonne qui suit la colonne 5 est la colonne 1. | Code existant (`_r2_fin_de_tour`), vérifié le 08/12/2026 par une partie rejouée de 45 coups |
 | Interactions déclarées, « 2 et 3/4/5 », arrivée d'un gris | Un gris qui remplit la dernière case ne donne le nul que si le joueur dont c'est le tour n'a aucun jeton sur la ligne du bas ; sinon la partie continue. Remplace « on applique le match nul de `FIN_DE_TOUR` ». | Décision du groupe ; cas 39 |
 | Fin de « Changements depuis la v1 » | La liste des interactions sans cas de recette est remplacée : toutes en ont au moins un. | Couverture de `RECETTE.md` ; cas 37 à 43 |
-| Fin de document | Écarts connus au 08/12/2026, au-dessus de ce tableau. | Campagne de `RECETTE.md` ; « Vérifier ce règlement » |
+| Fin de document | Écarts connus au 08/12/2026, au-dessus de ce tableau. | Vérification du 08/12/2026 : 43/43 cas de `RECETTE.md` et 8/8 démonstrations de `QUESTIONS.md` rejoués ; « Vérifier ce règlement » |
