@@ -1,0 +1,373 @@
+J'aimerais que tu me fasses le REGLEMENT-v1.md
+
+Voici les cours : https://claude.ai/artifact/HqApKuWaMUBakKVz8oiC2m?sk=VGAzBgFMECduh5hC5QLSBA / https://claude.ai/artifact/BWgRsc9z3V7J9Xg9YYbdBt?sk=eZraKDm37-lH7djGoyFBdQ
+
+Pop out : un joueur peut, au lieu de poser un jeton, retirer un de ses propres jetons du bas d'une colonne (les jetons au-dessus retombent d'une case), ca permet de créer des surprises tactiques et de perturber les plans adverses.
+
+Pion gris qui apparait tous les 15 tours à partir de la deuxième colonne. (ensuite la 4ème colonne, 6ème colonne,etc…)
+
+Square : On peut faire un carré pour gagner (en plus des lignes, colonnes et diagonales)
+
+Si on aligne plus de 4 pions, on perd.
+
+Sandwich horizontal — aligner 2 de ses jetons + 1 jeton adverse + 2 de ses jetons sur la même ligne fait gagner la partie.
+
+Ton REGLEMENT-v1.md est prêt : il contient les 5 règles maison, numérotées de R1 à R5, avec un exemple de grille pour chacune.
+
+Je n'ai pas pu ouvrir les deux pages de cours : elles appartiennent à quelqu'un d'autre et demandent une autorisation que personne n'a pu donner. Le document n'est donc pas calé sur leur format exact. Je l'ai écrit à partir de ce que je sais du TP : un règlement précis et vérifiable qu'une IA doit pouvoir coder.
+
+En plus de tes règles, j'ai ajouté une base classique (R0 : grille 7×6, gravité, numérotation des cases) et un tableau R6. Ce tableau dit qui gagne quand une action crée plusieurs situations en même temps, par exemple un carré et 5 jetons alignés, ou un Pop out qui fait gagner l'adversaire.
+
+J'ai dû trancher quatre points, listés à la fin du fichier, que le groupe doit confirmer :
+
+« Tous les 15 tours » : j'ai compté 15 coups au total (Rouge et Jaune confondus), pas 15 tours complets des deux joueurs.
+Ordre des colonnes du jeton gris : 2, puis 4, puis 6, et on recommence à 2, puisqu'il n'y a pas de 8e colonne. Si la colonne prévue est pleine, le jeton va dans la suivante.
+Jeton gris : il n'appartient à personne, ne peut pas être retiré par un Pop out et ne compte pas comme jeton adverse dans le sandwich.
+Fin de partie garantie : match nul après 200 coups, ou quand le joueur qui doit jouer ne peut rien faire. Sans ça, le Pop out pourrait faire durer une partie à l'infini.
+
+Si tu me donnes l'accès aux deux pages de cours, je peux adapter la structure à ce qu'elles demandent.
+
+Puissance 4 augmenté — Séance 2.html
+Puissance 4 augmenté — Séance 1.html
+
+tiens les pages en questions
+
+Je n'ai toujours pas accès au contenu des cours. Les deux fichiers HTML ne contiennent que le cadre de la page claude.ai (le titre et le bouton « Partager »). Le texte des séances se trouve dans un dossier « …_files » que le navigateur a créé à côté de chaque fichier au moment de l'enregistrement, et ces dossiers n'ont pas été joints.
+
+J'ai aussi réessayé les liens directs, mais ces pages appartiennent à quelqu'un d'autre et l'accès demande une autorisation qui ne s'affiche pas ici.
+
+Pour me transmettre le contenu, le plus simple est l'une de ces options :
+
+Copier-coller le texte de chaque séance directement ici (Ctrl+A puis Ctrl+C sur la page).
+Imprimer en PDF chaque page (Ctrl+P, puis « Enregistrer au format PDF ») et m'envoyer les PDF.
+M'envoyer les dossiers « Puissance 4 augmenté — Séance 1_files » et « …Séance 2_files », qui sont à côté des fichiers HTML.
+
+Avec le contenu, j'adapte le REGLEMENT-v1.md au format et aux exigences des cours.
+
+Puissance 4 augmenté — Séance 2.pdf
+Puissance 4 augmenté — Séance 1.pdf
+
+c'est mieux ?
+
+Oui, les PDF passent bien. J'ai réécrit le REGLEMENT-v1.md exactement sur le modèle de la séance 2 : en-tête, jeu de base, les 5 règles avec leurs cinq lignes, interactions déclarées et ordre d'application général.
+
+Ce qui change par rapport à ma première version :
+
+Conventions du contrat : joueurs X/O, colonnes numérotées de 0 à 6, ligne 0 en haut, comme dans moteur.py.
+Énoncés de trois phrases maximum, comme l'impose la charte. Les précisions sont passées dans « Déclenchement » et « Cas limite ».
+Notation du Pop out : une partie s'écrit comme une liste d'entiers passée à rejouer(), donc il fallait une façon d'écrire « retirer ». J'ai choisi -(c+1) : -1 veut dire retirer en colonne 0, -7 en colonne 6.
+Jetons gris : ta « 2e, 4e, 6e colonne » devient les colonnes 1, 3, 5 dans la numérotation du contrat. Le gris ne compte pas comme un coup et ne s'ajoute pas à la liste coups, sinon rejouer() ne retomberait plus sur la même grille.
+Exemples de référence : 8 suites de coups avec le résultat attendu. Je les ai fait tourner sur un petit simulateur des règles, elles donnent bien ce qui est écrit. Tu peux les reprendre directement dans RECETTE.md.
+
+Le v1 est ramassé et ne se modifie plus ensuite, donc relisez quatre choix avec le groupe avant de le rendre :
+
+« Tous les 15 tours » : j'ai compté 15 coups au total, X et O confondus, pas 15 tours complets.
+Pop out qui fait gagner les deux joueurs : c'est celui qui vient de jouer qui gagne.
+5 jetons alignés : la défaite l'emporte toujours sur une victoire obtenue au même coup.
+Fin forcée : j'ai ajouté un match nul au coup n° 200, pour qu'une partie à coups de Pop out ne puisse pas durer à l'infini. Ce n'était pas dans tes règles.
+
+Pense aussi à remplir la ligne « Groupe : » avec vos noms.
+
+Explique moi ce qu'il faut qu'on fasse pour cette séance 2, on va devoir rendre le règlement v1 c'est ça ?
+
+Oui, le REGLEMENT-v1.md est ramassé en fin de séance. Mais ce n'est pas le seul objectif : la séance a deux livrables qui ne se rattrapent pas, plus un fichier préparé à quatre.
+
+Ce qui est exigé en fin de séance
+
+REGLEMENT-v1.md. Il est ramassé et ne sera plus modifiable : c'est la photo de ce que vous saviez écrire aujourd'hui. Les v2 et v3 viendront plus tard, dans des fichiers séparés. Ce qui est noté, c'est l'écart entre la v1 et la v3, et il faut documenter chaque trou découvert en route.
+Le moteur standard qui passe 16 tests sur 16 (python test_socle.py moteur). Au départ, un seul test passe. Les lots 2, 3 et 4 dépendent tous de ce moteur.
+
+Le déroulé de la séance
+
+Retour du prof sur vos 5 règles. Une règle validée part telle quelle dans le v1. Une règle validée sous réserve est un point ambigu : vous le tranchez en groupe et la décision devient une ligne écrite du règlement. Une règle refusée est réécrite tout de suite et doit repasser les 6 contraintes de la séance 1.
+Rédaction du v1. Le fichier est déjà prêt ; il faut l'ajuster selon les annotations du prof et relire les 4 choix que j'ai faits. La séance insiste sur deux sections : le déclenchement, c'est-à-dire le moment précis dans l'ordre des opérations d'un tour, et les interactions déclarées. Le prof propose aussi le « test du lecteur étranger » : faites lire une règle à quelqu'un d'un autre groupe. S'il doit poser une seule question pour savoir quoi coder, la règle n'est pas finie.
+À quatre : le point d'accroche des règles et CLAUDE.md. Avant tout code de règle, vous décidez comment les règles se brancheront sur le moteur. Il y a quatre questions à trancher :
+À quel moment une règle intervient : avant le coup, après le coup, ou sur la victoire.
+Ce qu'elle reçoit et ce qu'elle rend : elle doit rendre un nouvel état, jamais modifier celui qu'elle reçoit.
+Dans quel ordre s'appliquent deux règles déclenchées au même tour : le même ordre que dans le règlement.
+Comment une règle à usage limité retient qu'elle a servi : dans l'état.
+
+Vos réponses vont dans CLAUDE.md, avec le projet décrit en 3 lignes, la forme de l'état, les signatures imposées et les interdits (pas de bibliothèque externe, ne jamais modifier l'état reçu). Ce fichier n'est pas ramassé aujourd'hui, mais il est lu au rendu final.
+
+Au clavier, lot 1 : le moteur. On fait écrire par Cline coups_possibles, puis jouer, puis gagnant, une fonction à la fois, en lançant les tests entre chaque. Aucune de vos règles n'intervient ici : c'est un Puissance 4 normal. Trois tests piègent presque tout le monde :
+Immutabilité : jouer() ne doit pas modifier l'état reçu.
+Match nul : gagnant() renvoie 'nul', pas None, quand la grille est pleine.
+Équivalence : rejouer([3,3,4]) doit donner exactement le même état que trois jouer() enchaînés.
+
+Pour vous concrètement
+
+Le v1 : il reste à mettre vos noms, à l'ajuster selon le retour du prof et à valider les 4 choix que j'ai faits. Vérifiez en particulier la notation -(c+1) pour le Pop out avec la personne du lot 1, puisque jouer() devra la comprendre.
+Le moteur : c'est la personne du lot 1 qui est au clavier, mais la conception du point d'accroche se fait à quatre.
+Les journaux de session : chacun travaille sous son propre profil, et le dossier sessions/ est rendu sans retouche.
+
+Si tu veux, je peux te préparer un brouillon de CLAUDE.md avec les quatre réponses déjà formulées à partir du règlement.
+
+Tous les 15 coups (après que le coup soit joué)
+match nul si popout fait gagner les 2 joueurs
+on termine la partie au bout de maximum 2x la taille de la grille (2*42=84)
+Séquence des gris (la 2ème colonne,4ème,6ème) en cycle
+C'est un jeu qui se joue joueur après joueurs donc le pop-up est joué à la place d'un coup du joueur qui le joue.
+
+J'ai mis à jour le REGLEMENT-v1.md avec vos décisions :
+
+Jeton gris : il tombe après chaque coup n° 15, 30, 45… une fois ce coup joué, dans la 2e, puis la 4e, puis la 6e colonne, en boucle. Le v1 disait déjà ça, je n'ai rien changé. Dans la numérotation du contrat, qui part de 0, ce sont les colonnes 1, 3 et 5.
+Pop out : l'énoncé précise maintenant que le Pop out remplace le coup du joueur, puis que c'est au tour de l'adversaire.
+Un Pop out qui fait gagner les deux joueurs : c'est désormais un match nul. Je l'ai ajouté comme nouvelle priorité 3 dans l'ordre de fin de partie, et j'ai corrigé la ligne correspondante des interactions.
+Durée maximale : la partie est nulle au coup n° 84, c'est-à-dire 2 × colonnes × lignes, à la place des 200 coups d'avant. Je l'ai écrit sous forme de formule pour que ça reste juste si la grille change de taille.
+
+Les 8 exemples de référence ne sont pas touchés par ces changements.
+
+Il reste un cas que le règlement tranche d'une façon que vous n'avez pas choisie : un Pop out qui donne 5 jetons alignés ou plus aux deux joueurs en même temps. Pour l'instant, le joueur qui a retiré son jeton perd, donc l'adversaire gagne. Pour rester cohérents avec votre décision sur la double victoire, vous voudrez peut-être en faire aussi un match nul. Dites-le-moi et je l'ajoute.
+
+un Pop out qui donne 5 jetons alignés ou plus aux deux joueurs en même temps donne un match nul, apporte les modifications au .MD du reglement v1 Et debrief tout ça en vérifiant que tout est faisable, bon, correct et qu'il n'y aura plus de problèmes
+
+J'ai ajouté au REGLEMENT-v1.md le match nul quand un Pop out donne 5 jetons alignés ou plus aux deux joueurs : c'est la nouvelle priorité 1 de l'ordre de fin de partie. En vérifiant le reste, j'ai trouvé un vrai trou, que j'ai aussi corrigé.
+
+Le trou trouvé et corrigé
+
+Le règlement disait qu'un coup ne pouvait faire gagner l'adversaire qu'après un Pop out. C'était faux. Si l'adversaire a O O _ O O sur une ligne et que X pose son jeton dans le trou, le jeton de X devient le « jeton adverse » du sandwich, et O gagne.
+
+Dans les parties de test, c'est arrivé dans plus de 2 % des cas. Si ce coup donne en même temps une victoire à X, c'est un match nul. J'ai ajouté :
+
+le cas limite dans la règle 5 ;
+une ligne dans les interactions ;
+l'exemple [6, 0, 6, 1, 5, 3, 6, 4, 2] (X pose au centre, O gagne) ;
+une phrase corrigée sous le tableau des priorités, qui dit lesquelles peuvent arriver après une pose et après un Pop out.
+
+C'est exactement le genre de question que le prof posera (« un coup qui fait gagner l'adversaire »).
+
+Comment j'ai vérifié
+
+J'ai codé les règles telles qu'elles sont écrites dans un petit simulateur indépendant, puis :
+
+Les 9 exemples de référence donnent tous le résultat écrit.
+20 000 parties au hasard se terminent toutes, au plus tard au coup 84, et aucune ne bloque un joueur sans coup possible alors que la partie continue.
+Les priorités 2 à 7 sont toutes arrivées au moins une fois, donc aucune règle n'est morte.
+La priorité 1 (5 alignés ou plus chez les deux après un Pop out) n'est jamais sortie : elle est possible mais très rare, et le règlement ne donne pas de suite de coups qui la montre.
+Les contraintes de la séance 1
+Contrainte	Où elle est respectée
+3 phrases maximum par règle	Les 5 énoncés font 3 phrases ou moins.
+Vérifiable en jouant	Tout se voit sur la grille.
+Pas besoin d'un adversaire intelligent	Aucune règle n'en dépend.
+Au moins 2 règles qui interagissent	Les 5 interagissent, et le Pop out joue avec la gravité.
+Au moins une règle change la victoire	Les règles 3, 4 et 5.
+Chaque règle donne son cas limite	Oui, pour les 5.
+Les risques côté code
+
+Ce ne sont pas des trous du règlement, mais des pièges pour l'IA. À mettre dans CLAUDE.md :
+
+Le jeton gris dans gagnant(). Si la fonction compte toute case non vide, elle peut traiter G comme un joueur. Il faut écrire noir sur blanc qu'il est ignoré.
+Le champ tour du contrat commence à 1 et ne correspond pas forcément au numéro du coup. Pour les gris et la limite de 84 coups, imposez len(etat["coups"]).
+Ce que fait le socle sur un coup refusé. Le règlement dit seulement « l'état ne change pas ». Regardez dans test_socle.py si le socle attend une exception (ValueError) ou un état renvoyé tel quel, et alignez le code dessus.
+Le moteur sans règles (regles=None) doit rester un Puissance 4 normal pour passer les 16 tests. Ça veut dire : une colonne négative est refusée, et une grille pleine donne 'nul'. Le Pop out et le nul retardé ne s'activent qu'avec les règles.
+Avec les règles, coups_possibles() doit aussi renvoyer les Pop out possibles, sous forme de nombres négatifs.
+Pour être honnête sur « plus aucun problème »
+
+Je ne peux pas le garantir. Le prof va vous remettre 8 questions faites exprès pour trouver des cas que vous n'avez pas prévus, et c'est le principe du projet.
+
+Le barème ne sanctionne pas un trou découvert plus tard, seulement un trou découvert et non écrit. Ce que je peux dire : chaque cas que j'ai pu imaginer ou que les parties de test ont produit a une réponse unique dans le texte.
+
+Avant de rendre le v1, il reste à mettre vos noms et à appliquer les annotations du prof sur vos règles.
+
+Il faut que tu retire les points à valider par le groupe avant v2 car ils ont été validés, ensuite revérifie tout les cas qui ne fonctionneraient pas.
+
+Rayhan DAHMANI
+Adnane BOUCHEHITE
+Adam ZEKARI
+Valentin PREVOT
+
+Il faut modifier le Moteur.py pour qu'ils passent les 16 test du test_socle.py
+
+J'ai ajouté vos quatre noms dans le règlement et j'ai complété moteur.py : il passe les 16 tests sur 16 de test_socle.py. Les deux fichiers sont dans ton dossier « Travailler IA ».
+
+Les points à valider. La section avait déjà disparu quand j'ai réécrit le règlement sur le modèle du cours. Il n'y avait donc rien à retirer.
+
+La revérification. J'ai rejoué 8 000 parties au hasard, avec beaucoup de Pop out, en contrôlant à chaque coup ce que le règlement affirme. Aucun cas ne contredit le texte :
+
+après une pose, l'adversaire ne gagne jamais autrement que par un sandwich, et n'a jamais 5 jetons alignés ;
+l'arrivée d'un gris ne change jamais le résultat de la partie ;
+les cas où la colonne prévue pour le gris est pleine (2 011 fois) et où aucun gris ne peut tomber (184 fois) se passent comme le texte l'annonce ;
+le joueur dont c'est le tour a toujours un coup possible, et aucune partie ne dépasse 84 coups.
+
+Deux cas restent possibles en théorie mais ne sont jamais sortis : les deux joueurs à 5 alignés après un Pop out, et le nul par blocage. Le règlement les tranche, mais il ne donne pas de suite de coups qui les montre.
+
+La seule correction. Le socle impose que jouer() lève une ValueError sur un coup illégal. Le règlement disait seulement « refusé » ; il le précise maintenant.
+
+Le moteur. Les fonctions coups_possibles, jouer et gagnant sont écrites, sans bibliothèque externe et sans toucher à l'état reçu. gagnant ne compte que les jetons X et O, donc le futur jeton gris ne pourra pas « gagner ». Le Pop out et les autres règles ne sont pas dans le moteur : ils viendront avec le lot 2.
+
+Un point à surveiller : le cours prévoit que le moteur soit produit par Cline + Qwen, et le dossier sessions/ est lu pour juger la contribution de chacun. Ce moteur-là ne laisse aucune trace dans vos journaux de session. La personne du lot 1 a donc intérêt à le refaire produire par Cline, une fonction à la fois comme le demande la séance. Cette version peut servir de référence pour comparer.
+
+On a pas besoin de Qwen finalement si on a une licence payante claude, donne moi la version md ici aussi à jour stp
+
+Voici la version à jour du REGLEMENT-v1.md, la même que celle de ton dossier « Travailler IA ».
+
+Pour Claude à la place de Qwen, ça se défend, mais vérifiez deux choses :
+
+L'accord du prof. Le cours impose « Qwen, en local », et le but du projet est de voir un modèle se tromper sur des règles qu'il n'a jamais vues. Un message rapide au prof vous évite une mauvaise surprise sur la note.
+Les journaux de session. Le dossier sessions/<prénom>/ doit contenir la transcription brute de vos échanges avec l'agent. Avec Claude Code, chacun doit travailler sous son propre compte et exporter ses conversations. Les échanges faits ici, dans Cowork, ne compteront pas comme vos journaux.
+REGLEMENT v1
+Document·MD 
+
+Il fallait un maximun de 3 phrases par règle non ?
+Revérifie les instructions des 2 pages que je t'ai donné
+
+Oui, tu avais raison de relever ce point. Les énoncés faisaient bien 3 phrases ou moins, mais les autres lignes de chaque règle étaient trop chargées pour une charte qui demande des règles courtes. Le fichier corrigé est ci-dessus et remplace celui de ton dossier « Travailler IA ».
+
+Ce qui a changé
+
+Énoncés de 3 phrases maximum : 3 pour le Pop out et le jeton gris, 2 pour le carré, le 5 alignés et le sandwich.
+Les autres lignes raccourcies : « Déclenchement » tient en 1 phrase et « Cas limite » en 2 phrases, pour chaque règle.
+Rien n'a été perdu. Les détails ont été déplacés vers les sections sans limite de longueur :
+dans « Jeu de base » : la notation du Pop out -(c+1), la ValueError, le nul au coup 84 et le nul quand la grille est pleine ;
+dans les interactions : « la pose d'un gris ne fait ni gagner ni perdre ».
+
+Ce que j'ai revérifié dans les deux pages
+
+La « règle de trois phrases » : la charte de la séance 1 dit « trois phrases maximum par règle ». Les modèles des deux séances placent cette limite sur la ligne « Énoncé ». C'est la lecture que j'ai suivie, et les autres lignes restent de toute façon très courtes.
+La structure du modèle de la séance 2 est respectée : titre, ligne « Groupe / Date », jeu de base, les 5 règles avec leurs 5 lignes, interactions déclarées, ordre d'application général. Les catégories font partie de la liste imposée.
+Les autres contraintes de la charte : chaque règle se vérifie en jouant, aucune ne demande un adversaire intelligent, plusieurs règles interagissent, trois changent la victoire, et chacune donne son cas limite.
+Les interactions : les 10 paires de règles sont couvertes, comme la séance 2 le demande (« prenez vos cinq règles deux à deux »).
+Le contrat de moteur.py : X/O, colonnes 0 à 6, ligne 0 en haut, ValueError pour un coup illégal, « tour » qui commence à 1. Le règlement colle à tout ça.
+
+Un seul écart reste par rapport au modèle : la section « Exemples de référence » à la fin, qui n'y figure pas. Elle ne gêne pas et aide à vérifier le jeu. Si vous préférez coller strictement au modèle, ces exemples ont leur place dans RECETTE.md.
+
+REGLEMENT v1
+Document·MD 
+
+Dans les règles fait des retours à la ligne pour les énonces, déclenchement cas limite etc
+
+Dans chaque règle, Catégorie, Énoncé, Déclenchement, Cas limite et Interagit avec s'affichent maintenant chacun sur sa propre ligne. J'ai ajouté une ligne vide entre eux : sans elle, le Markdown recollait tout en un seul paragraphe. Le texte lui-même n'a pas changé, et le fichier de ton dossier « Travailler IA » est à jour.
+
+REGLEMENT v1
+Document·MD 
+
+Le prof nous a dis de rajouter les hooks, par rapport aux différentes règles, il faut les définir
+
+J'ai ajouté les hooks au REGLEMENT-v1.md, et la copie de ton dossier « Travailler IA » est à jour. Chaque règle a maintenant une ligne Hooks :, et une nouvelle section « Hooks (points d'accroche des règles) » les définit tous. Le moteur appelle chaque hook à une étape précise de l'ordre d'application :
+
+Hook	Étape	Ce qu'il fait	Règles
+coups_legaux(etat, coups)	1	complète la liste des coups autorisés	R1 ajoute les Pop out
+executer(etat, coup)	2	joue le coup et renvoie un nouvel état, ou None si la règle n'est pas concernée	R1 fait le retrait
+evaluer(etat, joueur)	3	renvoie {"gagne": bool, "perd": bool} pour un joueur	R3 carré, R4 cinq alignés ou plus, R5 sandwich
+apres_coup(etat)	5	renvoie un nouvel état	R2 pose le gris
+nul(etat)	6	renvoie True, False ou None	R1 : limite de 84 coups et grille pleine
+
+Ces définitions répondent aux quatre questions écrites en bas de moteur.py :
+
+À quel moment une règle intervient : à l'étape de son hook, dans l'ordre d'application.
+Ce qu'elle reçoit et rend : elle reçoit l'état et ne le modifie jamais. Si quelque chose change, elle rend un nouvel état.
+Dans quel ordre deux règles s'appliquent : dans l'ordre de leur numéro. Pour evaluer, cet ordre ne change rien au résultat : chaque règle dit seulement « gagne » ou « perd », et c'est le tableau de priorités qui tranche.
+Comment une règle à usage limité retient qu'elle a servi : aucune de vos règles n'est à usage limité. La séquence des gris se calcule à partir du nombre de coups joués, len(coups).
+
+J'ai aussi fait trois retouches :
+
+Le nul au coup 84 passe de l'étape 3 à l'étape 6, pour qu'un seul hook, nul, gère les deux cas de match nul. Sur une grille 7 × 6, le résultat ne change pas.
+La victoire de base compte un alignement de 4 ou plus comme gagnant. Comme 5 alignés ou plus donne aussi « perd », qui passe avant, seul un alignement d'exactement 4 fait vraiment gagner. Le moteur garde donc son test standard de 4 alignés.
+Le tableau des priorités n'a plus que six lignes.
+
+Ces réponses doivent aussi aller dans CLAUDE.md, que la séance 2 demande. Le hook mécanisme lui-même n'est pas encore codé dans moteur.py.
+
+REGLEMENT v1
+Document·MD 
+
+Enfaite je crois que c'était ici qu'il y avait des trucs manquants :
+
+Les questions a trancher, et a consigner dans CLAUDE.md :
+#
+#   - A quel moment une regle intervient-elle ? Avant le coup (elle l'autorise ou
+#     l'interdit) ? Apres (elle deplace des jetons) ? Sur la victoire ?
+#   - Une regle recoit quoi, et rend quoi ? Un etat ? Un etat modifie ?
+#   - Dans quel ordre s'appliquent deux regles declenchees au meme tour ?
+#   - Comment une regle a usage limite retient-elle qu'elle a servi ?
+
+Oui, c'est exactement ce que le bloc demande : vos réponses à ces quatre questions, écrites dans CLAUDE.md. J'ai créé ce fichier dans ton dossier « Travailler IA ». Voici les réponses en résumé :
+
+À quel moment une règle intervient : à une étape fixe du coup, par un « hook ». Il y en a cinq :
+coups_legaux : avant le coup, il autorise ou interdit (Pop out) ;
+executer : il déplace les jetons (Pop out) ;
+evaluer : il agit sur la victoire (carré, 5 alignés ou plus, sandwich) ;
+apres_coup : il pose le jeton gris ;
+nul : il gère le nul à 84 coups et la grille pleine.
+Ce qu'une règle reçoit et rend : elle reçoit l'état et ne le modifie jamais. Elle rend un nouvel état ou une réponse simple ; pour evaluer, c'est {"gagne": bool, "perd": bool}.
+L'ordre entre deux règles : elles passent dans l'ordre R1 → R5. Pour la victoire, chaque règle répond seulement « gagne » ou « perd », et le tableau de priorités du règlement tranche.
+La mémoire d'une règle à usage limité : elle irait dans l'état, mais aucune de vos règles n'est à usage limité. Le gris se calcule à partir de len(coups), donc rien n'est ajouté à l'état.
+
+Le fichier reprend aussi tout ce que la séance 2 demande d'y mettre : le projet en 3 lignes, la forme de l'état, les signatures et l'interdiction d'en changer, les interdits (pas de bibliothèque externe, ne jamais modifier l'état reçu, ne pas toucher au v1), et la méthode « une règle à la fois, puis on lance les tests ».
+
+J'ai dû trancher un point que le cours laisse ouvert : comment jouer(etat, colonne) connaît les règles, alors que sa signature n'a pas de paramètre regles et que l'état ne peut pas recevoir de nouvelle clé. J'ai choisi une liste REGLES_ACTIVES dans moteur.py, remplie par rejouer(coups, regles). Vide, elle donne le Puissance 4 standard. Validez ce choix avec la personne du lot 1, puisque c'est elle qui le codera.
+
+Dans moteur.py, j'ai seulement ajouté sous les quatre questions un résumé de 6 lignes qui renvoie vers CLAUDE.md. Le code n'a pas changé et passe toujours 16/16. Le mécanisme des hooks n'est pas encore codé : c'est la prochaine étape du lot 1, avant que le lot 2 branche les règles.
+
+Je dois rendre juste un seul Reglement_v1.md qui répond aux instructions que je t'ai donné au prof, donne-le moi pour que je l'envoie au prof comme rendu du v1
+
+Voici ton REGLEMENT-v1.md, prêt à envoyer au prof. Tu le trouves aussi dans ton dossier « Travailler IA ».
+
+Comme tu ne rends que ce fichier, j'y ai ajouté les réponses aux quatre questions du point d'accroche. Elles étaient jusqu'ici seulement dans CLAUDE.md, que le prof ne verra pas. Elles sont maintenant dans un tableau à la fin de la section Hooks, avec une ligne qui explique comment les règles se branchent sur le moteur.
+
+Le fichier contient, dans l'ordre :
+
+L'en-tête avec vos quatre noms et la date du 05/10.
+Le jeu de base et les conventions : X/O, colonnes 0 à 6, Pop out noté -(c+1), ValueError pour un coup illégal, matchs nuls.
+Les 5 règles avec Catégorie, Énoncé de 3 phrases maximum, Déclenchement, Cas limite, Interagit avec, et la ligne Hooks.
+Les interactions déclarées, qui couvrent les 10 paires de règles.
+L'ordre d'application général en 6 étapes, avec le tableau des priorités.
+La section Hooks : leur définition et les réponses aux 4 questions.
+9 exemples de référence, que j'ai fait tourner sur un simulateur des règles : ils donnent tous le résultat annoncé.
+
+J'ai gardé le nom REGLEMENT-v1.md que le cours impose, plutôt que « Reglement_v1.md ». Une fois envoyé, ce fichier ne doit plus être modifié : les corrections iront dans REGLEMENT-v2.md.
+
+REGLEMENT v1
+Document·MD 
+
+Enfaite c'est pas ça les hooks que je t'ai demandé, C'est quand on veut jouer un coup quant est-ce que les règles se déclenchent. Chaque règle peut se déclencher à des moments différents
+
+J'ai refait les hooks comme tu les décris : ce sont maintenant les moments d'un coup où les règles se déclenchent. Un coup se déroule en 4 hooks, et chaque règle s'accroche à un ou plusieurs d'entre eux :
+
+Règle	AVANT_COUP	PENDANT_COUP	APRES_COUP	FIN_DE_TOUR
+R1 Pop out	autorise ou refuse le retrait	retire le jeton, la pile descend		match nul (grille pleine, 84 coups)
+R2 Jeton gris				pose le gris (coups 15, 30, 45…)
+R3 Carré			« gagne »	
+R4 Trop aligné			« perd », vérifié en premier	
+R5 Sandwich			« gagne »	
+
+Ce qui a changé dans le fichier :
+
+L'ordre d'application général est réécrit autour des 4 hooks. Pour chacun, il dit quand il arrive, quelles règles s'y déclenchent et dans quel ordre.
+APRES_COUP garde le tableau des priorités pour trancher entre « gagne » et « perd ».
+FIN_DE_TOUR enchaîne dans l'ordre : changement de joueur, puis jeton gris, puis match nul.
+Le tableau récapitulatif ci-dessus figure dans le règlement.
+Les lignes Déclenchement et Hooks de chaque règle nomment maintenant leurs hooks.
+Les réponses aux 4 questions de moteur.py sont réécrites avec ces hooks.
+Les noms de fonctions (coups_legaux, evaluer…) ont disparu du règlement : ils relèvent du code, pas du règlement.
+
+Les règles elles-mêmes ne changent pas, donc les 9 exemples restent valables.
+
+Le fichier envoyé ci-dessus est aussi à jour dans ton dossier « Travailler IA ». J'ai ajouté une ligne dans CLAUDE.md qui fait le lien entre ces 4 hooks et les noms de fonctions, pour que l'agent ne mélange pas les deux.
+
+REGLEMENT v1
+Document·MD 
+
+il faut que le fichier moteur.py valide les test que test_socle.py fait à partir du règlement v1.md
+
+moteur.py applique maintenant le règlement v1 et passe toujours les 16 tests sur 16 de test_socle.py. J'ai ajouté test_reglement.py, qui vérifie les règles maison et passe 21 tests sur 21.
+
+Il y a une nuance. test_socle.py est le fichier du prof et il ne teste que le Puissance 4 standard : aucune de vos règles. C'est pour ça que j'ai écrit test_reglement.py. Il reprend les 9 exemples du règlement et ajoute 12 cas, entre autres :
+
+la colonne pleine qui envoie le gris dans la colonne suivante, et le 2e gris en colonne 3 ;
+la double victoire après un Pop out, puis après une pose : match nul dans les deux cas ;
+la grille pleine qui continue tant qu'un Pop out est possible, et le nul au coup 84 ;
+l'état jamais modifié, l'équivalence de rejouer(), et le jeu standard quand aucune règle n'est activée.
+
+Comment c'est branché
+
+moteur.py suit les 4 hooks du règlement : avant_coup, pendant_coup, apres_coup, puis fin_de_tour et nul. Les signatures et la forme de l'état n'ont pas changé.
+regles.py contient les 5 règles, une par dictionnaire, et la liste REGLES. Le cours sépare le moteur et les règles (lots 1 et 2), d'où ce fichier à part.
+Sans règles, rejouer(coups) reste un Puissance 4 standard. Avec règles, il faut appeler rejouer(coups, REGLES).
+
+Vérification indépendante. J'ai comparé 1 500 parties au hasard, avec beaucoup de Pop out, entre ton moteur et mon simulateur écrit à part : 0 différence de grille ou de résultat. Aucun coup n'a modifié l'état reçu.
+
+Il reste deux cas sans test : les deux joueurs à 5 alignés après un Pop out, et le nul quand la grille est pleine sans Pop out possible. Ils sont codés, mais trop rares pour que les parties au hasard en produisent un.
+
+J'ai aussi mis à jour CLAUDE.md avec les nouveaux noms de hooks et la commande test_reglement.py.
+
+Si le v1 n'est pas encore parti : ses exemples disent « vérifiables avec rejouer() ». Pour être exact, il faudrait écrire rejouer(coups, REGLES).
