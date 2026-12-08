@@ -17,6 +17,12 @@ Puissance 4 standard, grille 7 × 6. Les règles ci-dessous s'y ajoutent.
 - **Fins de partie nulles ajoutées** : au coup n° 84 (2 × colonnes × lignes) sans vainqueur ; ou si la grille est pleine et que le joueur dont c'est le tour n'a aucun jeton sur la ligne du bas. **(v2)** Ces nuls ne s'appliquent que si le coup n'a fait ni gagner ni perdre : un 84e coup qui fait gagner (ou perdre) donne ce résultat, pas le match nul (Q2, cas 33).
 - **(v2) Joueur en fin de partie** : si la partie se termine à `APRES_COUP` (victoire, défaite ou nul par priorités), `joueur` reste celui qui vient de jouer, car la main n'est pas passée. Si elle se termine par un nul de `FIN_DE_TOUR` (84 coups ou grille pleine), la main est déjà passée et `joueur` est l'adversaire (cas 27 et 35). La v1 ne le précisait pas ; le premier code passait la main avant de vérifier la victoire (cas 27, échec puis correction).
 
+## (v3) Vérifier ce règlement
+- Les cinq règles s'appliquent avec `rejouer(coups, REGLES)`, où `REGLES` vient de `regles.py`.
+- `rejouer(coups)` sans second argument joue le Puissance 4 standard.
+- Les règles actives sont un réglage global : `gagnant(etat)` répond selon les règles activées en dernier. C'est un écart assumé.
+- `tour` vaut toujours `len(coups) + 1`, même quand la partie se termine.
+
 ## Règle 1 — Pop out
 
 **Catégorie :** placement
