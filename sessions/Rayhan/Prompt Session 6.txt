@@ -1,0 +1,851 @@
+Lis AGENTS.md, REGLEMENT-v1.md et REGLEMENT-v2.md avant de proposer quoi que ce soit.
+
+Tâche unique : crée REGLEMENT-v3.md comme copie exacte de REGLEMENT-v2.md,
+en changeant seulement le titre (« règlement v3 ») et la date (08/12/2026).
+Ne modifie ni REGLEMENT-v1.md ni REGLEMENT-v2.md, ni aucun fichier .py.
+
+Ce doit être vrai : la seule différence entre v2 et v3 est la ligne de titre
+et la date ; v1 et v2 sont identiques à leur dernier commit.
+
+Ensuite, lance git diff --stat et un diff entre REGLEMENT-v2.md et
+REGLEMENT-v3.md, et montre-moi les deux résultats.
+
+Je lis d'abord AGENTS.md et les deux règlements, puis je crée la v3.
+
+J'ai créé REGLEMENT-v3.md. Par rapport à la v2, seuls le titre et la date changent, et je n'ai modifié aucun autre fichier.
+
+git diff --stat : la commande n'affiche rien. C'est normal : la v3 est un fichier nouveau que Git ne suit pas encore (git status affiche ?? REGLEMENT-v3.md), et aucun fichier suivi n'a changé. Elle ne listera la v3 qu'une fois le fichier ajouté avec git add.
+
+diff REGLEMENT-v2.md REGLEMENT-v3.md :
+
+1,2c1,2
+< # Puissance 4 augmenté — règlement v2
+< Groupe : Rayhan DAHMANI, Adnane BOUCHEHITE, Adam ZEKARI, Valentin PREVOT    Date : 16/11/2026
+---
+> # Puissance 4 augmenté — règlement v3
+> Groupe : Rayhan DAHMANI, Adnane BOUCHEHITE, Adam ZEKARI, Valentin PREVOT    Date : 08/12/2026
+
+Vérifications :
+
+Reste du fichier : les lignes 3 à 204 sont strictement identiques à celles de la v2, et les fins de ligne Windows (CRLF) sont conservées.
+v1 et v2 : les deux fichiers sont identiques à leur dernier commit (3c6bac5).
+Fichiers .py : aucun n'a changé.
+
+Comme tu as demandé une copie exacte, le paragraphe d'introduction est repris tel quel. Il dit encore « Cette version reprend REGLEMENT-v1.md… ajouts marqués (v2) », donc la v3 se présente toujours comme la v2.
+
+Je n'ai pas fait de commit.
+
+Lis REGLEMENT-v3.md et le cas 39 de RECETTE.md.
+
+Tâche unique : dans REGLEMENT-v3.md, corrige l'interaction « 2 et 3/4/5 —
+Arrivée d'un gris ». Remplace « Si elle remplit la dernière case, on applique
+le match nul de FIN_DE_TOUR » par la décision du groupe :
+« <Si le gris remplit la dernière case, la partie n'est nulle que si le joueur
+dont c'est le tour n'a aucun jeton sur la ligne du bas ; sinon elle continue
+(cas 39).> »
+Marque l'ajout **(v3)**. Ne change aucune autre ligne, aucun fichier .py.
+
+Ce doit être vrai : rejouer(<suite du cas 39>, REGLES) donne une partie en
+cours, joueur X, grille pleine, et coups_possibles ne contient que des
+nombres négatifs — exactement ce que dit la nouvelle phrase.
+
+Ensuite, exécute ce rejeu et montre-moi gagnant, fini, joueur et
+coups_possibles, puis le diff de REGLEMENT-v3.md.
+
+Le git diff marque les 204 lignes comme modifiées, alors que je n'en ai remplacé qu'une. Je vérifie si les fins de ligne en sont la cause.
+
+J'ai corrigé la ligne, et le rejeu du cas 39 donne exactement ce que dit la nouvelle phrase.
+
+Rejeu de la suite du cas 39 avec REGLES :
+
+gagnant: None
+fini: False
+joueur: X
+coups_possibles: [-1, -3, -5, -6, -7]
+
+La grille est pleine et coups_possibles ne contient que des nombres négatifs : X ne peut que retirer un jeton, donc la partie continue.
+
+Diff de REGLEMENT-v3.md (par rapport au commit b937682) :
+
+ REGLEMENT-v3.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+105c105
+< | 2 et 3/4/5 | Arrivée d'un gris | Elle ne peut créer aucun alignement, carré ou sandwich : elle ne fait ni gagner ni perdre. Si elle remplit la dernière case, on applique le match nul de `FIN_DE_TOUR`. |
+---
+> | 2 et 3/4/5 | Arrivée d'un gris | Elle ne peut créer aucun alignement, carré ou sandwich : elle ne fait ni gagner ni perdre. **(v3)** Si le gris remplit la dernière case, la partie n'est nulle que si le joueur dont c'est le tour n'a aucun jeton sur la ligne du bas ; sinon elle continue (cas 39). |
+
+Les fichiers v1, v2 et .py sont inchangés.
+
+Trois points à connaître :
+
+Diff brut : lancé tel quel depuis ma session Linux, git diff marque les 204 lignes comme modifiées. Ça vient des fins de ligne, pas du contenu : le dépôt stocke les fichiers en LF, ta copie Windows les a en CRLF (git ls-files --eol le confirme), et ma session ne fait pas cette conversion. En ignorant les CR, il ne reste que la ligne 105, et c'est ce que tu devrais voir avec git diff sur ton PC.
+Chevrons : je n'ai pas recopié les < > autour de la phrase, je les ai lus comme de simples délimiteurs.
+Autres passages qui contredisent la décision : je ne les ai pas touchés, puisque tu as limité la tâche à une seule ligne.
+Dans REGLEMENT-v3.md, la note en fin de document classe toujours l'arrivée d'un gris qui remplit la dernière case parmi les interactions « sans cas de recette dédié ».
+Dans RECETTE.md, le paragraphe sous le tableau de couverture dit encore que la phrase « on applique le match nul » du tableau v2 se lit avec cette condition.
+
+Je n'ai pas fait de commit.
+
+Lis REGLEMENT-v3.md, moteur.py (rejouer, activer_regles, gagnant) et regles.py.
+
+Tâche unique : ajoute dans REGLEMENT-v3.md, juste après la section
+« Jeu de base », une section « (v3) Vérifier ce règlement » de 4 lignes
+maximum, qui dit :
+- les cinq règles s'appliquent avec rejouer(coups, REGLES), REGLES venant de regles.py ;
+- rejouer(coups) sans second argument joue le Puissance 4 standard ;
+- les règles actives sont un réglage global : gagnant(etat) répond selon les
+  règles activées en dernier ; c'est un écart assumé ;
+- « tour » vaut toujours len(coups) + 1, même quand la partie se termine.
+Ne modifie aucun fichier .py ni aucun autre passage du règlement.
+Garde les fins de ligne actuelles du fichier.
+
+Ce doit être vrai : chaque phrase est confirmée par une exécution :
+- rejouer([0,0,-1]) lève ValueError ;
+- rejouer([0,0,-1], REGLES) réussit ;
+- après e = rejouer([0,6,1,6,0,5,1], REGLES), gagnant(e) vaut 'X',
+  puis None après rejouer([]), alors que e["fini"] reste True ;
+- rejouer([0,6,1,6,0,5,1], REGLES)["tour"] vaut 8.
+
+Montre-moi le résultat de ces quatre exécutions, puis git diff --stat
+et le diff de REGLEMENT-v3.md.
+
+Je lance d'abord les quatre exécutions, avant d'écrire dans le fichier.
+
+J'ai ajouté la section « (v3) Vérifier ce règlement » après « Jeu de base ». Les quatre exécutions confirment chacune une phrase.
+
+Les quatre exécutions (lancées avant d'écrire dans le fichier) :
+
+1) rejouer([0,0,-1])                → ValueError : coup illegal : -1
+2) rejouer([0,0,-1], REGLES)        → réussit, coups = [0, 0, -1], fini = False
+3) gagnant(e)                       → 'X'  | fini = True
+   après rejouer([]) : gagnant(e)   → None | fini = True
+4) rejouer([0,6,1,6,0,5,1], REGLES)["tour"] → 8  (= len(coups) + 1, fini = True)
+
+Pour la phrase sur tour, j'ai aussi lu moteur.py : jouer() ajoute 1 à tour à chaque coup accepté, même quand ce coup termine la partie. La phrase ne dépend donc pas de cet exemple.
+
+git diff --stat :
+
+ REGLEMENT-v3.md | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+Comme la dernière fois, un git diff --stat brut lancé depuis ma session Linux affiche 210 lignes ajoutées et 204 supprimées. C'est l'écart LF/CRLF entre le dépôt et ta copie Windows. La ligne ci-dessus est obtenue avec --ignore-cr-at-eol, et c'est ce que tu devrais voir sur ton PC. Les 210 lignes du fichier sont toujours en CRLF.
+
+Diff de REGLEMENT-v3.md :
+
+diff
+@@ -17,6 +17,12 @@
+ - **(v2) Joueur en fin de partie** : …
+ 
++## (v3) Vérifier ce règlement
++- Les cinq règles s'appliquent avec `rejouer(coups, REGLES)`, où `REGLES` vient de `regles.py`.
++- `rejouer(coups)` sans second argument joue le Puissance 4 standard.
++- Les règles actives sont un réglage global : `gagnant(etat)` répond selon les règles activées en dernier. C'est un écart assumé.
++- `tour` vaut toujours `len(coups) + 1`, même quand la partie se termine.
++
+ ## Règle 1 — Pop out
+
+Les fichiers v1, v2 et .py sont inchangés.
+
+La section fait 4 lignes de contenu sous son titre. J'ai compris « 4 lignes maximum » comme 4 lignes sans compter le titre, dis-le-moi si tu voulais l'inclure dans la limite.
+
+Je n'ai pas fait de commit.
+
+Lis REGLEMENT-v3.md, regles.py (_r2_fin_de_tour) et la section
+« Couverture » de RECETTE.md (cas 37 à 43).
+
+Tâche unique, deux corrections de texte dans REGLEMENT-v3.md seulement :
+1. Remplace le paragraphe final « Interactions déclarées encore sans cas de
+   recette dédié… » par : « (v3) Toutes les interactions déclarées ont au
+   moins un cas de recette : voir le tableau de couverture de RECETTE.md
+   (cas 37 à 43). »
+2. Dans le cas limite de la Règle 2, ajoute à la fin : « (v3) Dans la
+   séquence, la colonne qui suit la colonne 5 est la colonne 1. »
+Ne modifie aucun fichier .py, ni RECETTE.md, ni aucun autre passage.
+Garde les fins de ligne actuelles du fichier.
+
+Ce doit être vrai : le code fait déjà ce que dit le point 2. Montre-le par
+une exécution : une suite de coups où le 3e gris (après le coup 45) vise la
+colonne 5 pleine alors que la colonne 1 est libre, et où ce gris tombe en
+colonne 1. Si tu ne trouves pas de telle suite, ne l'invente pas : montre-le
+plutôt en appelant _r2_fin_de_tour sur un état construit à la main, et
+dis clairement que c'est un état construit et non une partie rejouée.
+
+Montre-moi l'exécution, git diff --stat (fins de ligne ignorées) et le diff.
+
+Les 18 interactions déclarées du règlement apparaissent toutes dans le tableau de couverture, donc la phrase du point 1 est vraie. Je cherche maintenant une vraie partie pour le point 2.
+
+La recherche aléatoire n'a rien donné en 3 minutes : la plupart des parties se terminent avant le 45e coup. Je passe à une recherche en profondeur qui écarte les coups terminant la partie.
+
+Une vraie partie rejouée montre le comportement : le 3e gris vise la colonne 5, qui est pleine, et tombe en colonne 1. Je fais maintenant les deux modifications de texte.
+
+J'ai fait les deux corrections, et une vraie partie rejouée confirme que le code fait déjà ce que dit le point 2. Je n'ai pas eu besoin d'un état construit à la main.
+
+Exécution
+On ne peut pas jouer 45 poses : avec les deux gris, il faudrait 47 jetons pour 42 cases. La suite contient donc des Pop out :
+
+Coups 1 à 6 : X et O remplissent la colonne 5.
+Coups 7 à 44 : le cycle 0, 6, -1, -7 se répète (chacun pose puis retire son propre jeton).
+Coup 45 : X retire son jeton de la colonne 0 (-1).
+coups = [5]*6 + [0,6,-1,-7]*9 + [0,6] + [-1]     (45 coups, avec REGLES)
+
+coup 15 : k=1, colonne visée 1 → gris en (5, 1)
+coup 30 : k=2, colonne visée 3 → gris en (5, 3)
+coup 45 : k=3, colonne visée 5 (pleine) → gris en (4, 1)   ← retour à la colonne 1
+fini = False, joueur = O ; rejouer(coups, REGLES) == rejeu coup par coup : True
+
+grille haut → bas :
+  .....O.
+  .....X.
+  .....O.
+  .....X.
+  .G...O.
+  .G.G.XO
+
+git diff --stat (fins de ligne ignorées) :
+
+ REGLEMENT-v3.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+Diff (lignes modifiées seulement) :
+
+diff
+-… Si le coup n° 15·k fait gagner ou perdre, la partie est finie et aucun gris n'est posé (Q8, cas 31).
++… Si le coup n° 15·k fait gagner ou perdre, la partie est finie et aucun gris n'est posé (Q8, cas 31). (v3) Dans la séquence, la colonne qui suit la colonne 5 est la colonne 1.
+
+-Interactions déclarées encore sans cas de recette dédié (décisions de la v1 conservées) : « 2 et 3/4/5 » (…), « 4 et base » (…) et la variante nulle de « 5 et pose » (le poseur gagne aussi).
++(v3) Toutes les interactions déclarées ont au moins un cas de recette : voir le tableau de couverture de RECETTE.md (cas 37 à 43).
+
+Vérifications :
+
+Le point 1 est vrai : les 18 interactions déclarées du règlement figurent toutes dans le tableau de couverture de RECETTE.md, et les cas 37 à 43 y sont marqués ✓.
+Fichiers : REGLEMENT-v3.md est toujours entièrement en CRLF (210 lignes sur 210). Les fichiers v1, v2, RECETTE.md et .py sont inchangés.
+
+J'ai recopié tes deux phrases telles quelles, donc ces deux « (v3) » ne sont pas en gras. Ils diffèrent ainsi du (v3) de la ligne « Arrivée d'un gris ». Si tu veux un format uniforme, la correction tient en deux caractères ** de chaque côté.
+
+Je n'ai pas fait de commit.
+
+Lis REGLEMENT-v1.md, REGLEMENT-v2.md et REGLEMENT-v3.md.
+
+Tâche unique : finaliser la présentation des changements dans REGLEMENT-v3.md.
+1. Remplace le paragraphe d'introduction (« Cette version reprend
+   REGLEMENT-v1.md… ») par : « Cette version reprend REGLEMENT-v2.md (conservé
+   intact) et décrit le jeu tel qu'il est rendu le 08/12/2026. Chaque ajout est
+   marqué **(v3)** ; la liste est en fin de document, dans « Changements depuis
+   la v2 ». »
+2. Mets en gras tous les « (v3) » du fichier, comme les « **(v2)** ».
+3. Ajoute à la fin une section « Changements depuis la v2 », sur le modèle de
+   « Changements depuis la v1 » (colonnes Où / Changement / Origine), avec une
+   ligne par ajout (v3).
+4. Juste avant ce tableau, ajoute : « **(v3)** Écarts connus au 08/12/2026 :
+   aucun cas de recette en échec ; seule limite : les règles actives sont un
+   réglage global (voir « Vérifier ce règlement »). »
+Ne modifie aucun autre passage, ni aucun autre fichier. Garde les fins de ligne.
+
+Ce doit être vrai : chaque différence entre v2 et v3 apparaît dans le nouveau
+tableau, et aucune ligne du tableau ne décrit une modification absente du fichier.
+
+Ensuite, fais le diff v2 → v3 (fins de ligne ignorées) et vérifie-le ligne par
+ligne contre le tableau. Liste-moi ce qui manque ou est en trop, puis montre
+git diff --stat et le tableau final.
+
+Aucun cas de RECETTE.md n'est marqué ✗, et les quatre suites de tests passent. Je fais les quatre modifications.
+
+J'ai fait les quatre modifications. Le contrôle ligne par ligne du diff v2 → v3 ne trouve rien qui manque ni rien en trop dans le tableau.
+
+Correspondance entre le diff et le tableau
+
+Bloc du diff v2 → v3	Ligne du tableau
+l. 1-2 : titre et date	En-tête ✓
+l. 4 : introduction	Introduction ✓
+l. 20-25 : section « Vérifier ce règlement »	Section « Vérifier ce règlement » ✓
+l. 48 : Règle 2, cas limite	Règle 2, cas limite ✓
+l. 111 : interaction « Arrivée d'un gris »	Interactions déclarées ✓
+l. 210 : phrase de couverture	Fin de « Changements depuis la v1 » ✓
+l. 212-215 : titre de section et « Écarts connus »	Fin de document ✓
+l. 217-224 : le tableau lui-même	C'est la liste, il ne se décrit pas
+
+Les 7 lignes du tableau correspondent chacune à une modification réellement présente. Les 7 « (v3) » du fichier sont tous en gras, y compris celui du titre de section, qui est devenu ## **(v3)** Vérifier ce règlement.
+
+git diff --stat (fins de ligne ignorées) :
+
+ REGLEMENT-v3.md | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
+
+Aucun autre fichier n'a changé, et REGLEMENT-v3.md est toujours entièrement en CRLF (224 lignes sur 224).
+
+Tableau final
+
+Où	Changement	Origine
+En-tête	Titre « règlement v3 » et date du 08/12/2026.	Rendu du 08/12/2026
+Introduction	La v3 reprend la v2, conservée intacte ; ajouts marqués (v3), listés dans ce tableau.	Rendu du 08/12/2026
+Section « Vérifier ce règlement » (nouvelle, après « Jeu de base »)	Activation des cinq règles par rejouer(coups, REGLES) ; rejouer(coups) seul = Puissance 4 standard ; règles actives globales pour gagnant(etat), écart assumé ; tour vaut toujours len(coups) + 1.	Exécutions du 08/12/2026
+Règle 2, cas limite	Dans la séquence, la colonne qui suit la colonne 5 est la colonne 1.	Code existant (_r2_fin_de_tour), vérifié le 08/12/2026 par une partie rejouée de 45 coups
+Interactions déclarées, « 2 et 3/4/5 », arrivée d'un gris	Un gris qui remplit la dernière case ne donne le nul que si le joueur dont c'est le tour n'a aucun jeton sur la ligne du bas ; sinon la partie continue. Remplace « on applique le match nul de FIN_DE_TOUR ».	Décision du groupe ; cas 39
+Fin de « Changements depuis la v1 »	La liste des interactions sans cas de recette est remplacée : toutes en ont au moins un.	Couverture de RECETTE.md ; cas 37 à 43
+Fin de document	Écarts connus au 08/12/2026, au-dessus de ce tableau.	Campagne de RECETTE.md ; « Vérifier ce règlement »
+
+Points à vérifier par le groupe :
+
+« Aucun cas de recette en échec » : aucun cas de RECETTE.md n'est marqué ✗, mais la dernière campagne complète date du 20/11. Aujourd'hui, j'ai seulement relancé les tests automatiques (socle 16/16, règles 21/21, test_fin_partie et test_lot4 OK), sans rejouer les 43 cas.
+Origine « Exécutions du 08/12/2026 » : ce sont les exécutions faites dans cette session. Elles ne figurent ni dans RECETTE.md ni dans SUIVI.md.
+Mise en forme : dans l'introduction, j'ai gardé les backticks autour de REGLEMENT-v2.md, comme dans la phrase d'origine.
+
+Je n'ai pas fait de commit.
+
+Lis RECETTE.md, QUESTIONS.md et REGLEMENT-v3.md.
+
+Tâche unique, en lecture seule : repasse les 43 cas de RECETTE.md et les
+8 démonstrations de QUESTIONS.md sur le code actuel, avec les règles actives
+comme l'indique le mode d'emploi de la recette.
+Ne modifie aucun fichier : ni RECETTE.md, ni QUESTIONS.md, ni le règlement,
+ni le code.
+
+Ce doit être vrai : pour chaque cas, le résultat obtenu (gagnant, fini,
+joueur, nombre de coups, et le refus quand le cas en attend un) correspond
+à la colonne « Attendu ».
+
+Montre-moi un tableau compact : N°, résultat obtenu, conforme oui/non.
+Puis le total. Si un cas n'est pas conforme, cite l'attendu et l'obtenu,
+et ne corrige rien.
+
+J'ai tous les attendus et les listes nommées. J'écris un script de vérification hors du dossier du projet, que je lance avec -B pour ne créer aucun cache dans le dépôt.
+
+Les 43 cas passent. Pour les questions, j'ai inversé l'ordre (verdict, texte) dans mon script, d'où l'erreur au total. Je corrige le script et relance.
+
+Les 43 cas de RECETTE.md sont conformes sur le code actuel, ainsi que les 8 démonstrations de QUESTIONS.md. Je n'ai modifié aucun fichier : le script tournait hors du dossier, avec -B, et git status est vide.
+
+J'ai suivi le mode d'emploi de la recette : cas 01 à 03 en standard, les autres avec rejouer(coups, REGLES), chaque cas sur une partie vide. Pour chaque cas, j'ai contrôlé gagnant, fini, joueur et nombre de coups, le refus (ValueError sans changement d'état) quand il est attendu, et les cases ou lignes de grille que cite l'attendu.
+
+Recette (résultat obtenu : gagnant · fini · joueur · coups)
+
+N°	Obtenu	Conf.
+01	None · False · X · 2, tour 3	oui
+02	X · True · X · 7	oui
+03	nul · True · O · 3	oui
+04	None · False · O · 3	oui
+05	None · False · O · 1 ; -1 refusé	oui
+06	None · False · X · 0 ; -4 refusé	oui
+07	None · False · X · 6 ; 2 refusé, -3 possible	oui
+08	None · False · O · 15 ; G en [5][1]	oui
+09	None · False · X · 14 ; aucun gris	oui
+10	None · False · O · 15 ; G en [5][3]	oui
+11	None · False · X · 30 ; nouveau G en [4][3]	oui
+12	None · False · O · 15 ; -2 refusé	oui
+13	X · True · X · 7	oui
+14	None · False · X · 6	oui
+15	O · True · X · 9	oui
+16	X · True · X · 7	oui
+17	X · True · X · 7	oui
+18	None · False · X · 6	oui
+19	O · True · X · 9	oui
+20	O · True · X · 11	oui
+21	nul · True · X · 53 ; alignement max 4 et 4	oui
+22	None · False · X · 40 ; [-3, -5, -6]	oui
+23	83 : None · False · O / 84 : nul · True · X	oui
+24	ancien état inchangé, nouveau [0,0,-1]	oui
+25	rejouer = coup par coup	oui
+26	X · True · X · 7 ; 3 refusé	oui
+27	X · True · X · 7	oui
+28	O · True · X · 13	oui
+29	X · True · X · 13	oui
+30	nul · True · O · 14	oui
+31	X · True · X · 15 ; aucun gris	oui
+32	None · False · O · 17 ; -2 refusé	oui
+33	O · True · O · 84	oui
+34	None · False · X · 60 ; gris en col. 3, aucun aux coups 30 et 45, puis [1][1]	oui
+35	nul · True · O · 53	oui
+36	X · True · O · 28	oui
+37	None · False · X · 38	oui
+38	None · False · X · 68	oui
+39	None · False · X · 60 ; [-1, -3, -5, -6, -7]	oui
+40	X · True · O · 74	oui
+41	nul · True · O · 56	oui
+42	None · False · X · 32	oui
+43	None · False · X · 42	oui
+
+Total recette : 43/43 conformes.
+
+Démonstrations de QUESTIONS.md
+
+Question (cas)	Obtenu	Conf.
+Q1 (28)	ligne 4 XXXXXO., O · True	oui
+Q2 (33)	O · True · 84 coups	oui
+Q3 (34)	comme le cas 34	oui
+Q4 (20)	O · True	oui
+Q5 (30)	nul · True	oui
+Q6 (35)	nul · True · O · aucun coup possible	oui
+Q7 (32)	coups de O [0,1,2,4,5,-1,-4,-7], -2 refusé	oui
+Q8 (31)	X · True · aucun gris	oui
+
+Total questions : 8/8 conformes.
+
+Deux points à connaître, sans rien corrigé :
+
+Ligne du cas 27 : dans RECETTE.md, les colonnes sont décalées d'un cran. La procédure est dans « Règle / objectif » et l'attendu dans « Coups joués ». J'ai vérifié l'attendu réel : carré de X, fini=True, joueur X, 7 coups.
+Ce que je n'ai pas revérifié : l'immutabilité et l'égalité avec le rejeu coup par coup, que la campagne du 20/11 contrôlait pour chaque cas. Je ne les ai testées que pour les cas 24 et 25, et pour l'état inchangé après chaque refus.
+
+Lis REGLEMENT-v3.md.
+
+Tâche unique : dans la phrase « **(v3)** Écarts connus au 08/12/2026 : … »,
+remplace « aucun cas de recette en échec » par « aucun cas de recette en
+échec (vérifié le 08/12/2026 : 43/43 cas de RECETTE.md et 8/8 démonstrations
+de QUESTIONS.md, rejoués avec rejouer(coups, REGLES)) ».
+Mets à jour la ligne « Fin de document » du tableau « Changements depuis la
+v2 » pour citer cette vérification dans la colonne Origine.
+Ne modifie aucun autre passage, aucun autre fichier. Garde les fins de ligne.
+
+Ce doit être vrai : le diff ne touche que ces deux lignes.
+
+Montre-moi git diff --stat (fins de ligne ignorées) et le diff.
+
+J'ai mis à jour les deux lignes, et le diff ne touche qu'elles.
+
+git diff --stat (fins de ligne ignorées) :
+
+ REGLEMENT-v3.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+Diff :
+
+diff
+-**(v3)** Écarts connus au 08/12/2026 : aucun cas de recette en échec ; seule limite : …
++**(v3)** Écarts connus au 08/12/2026 : aucun cas de recette en échec (vérifié le 08/12/2026 : 43/43 cas de RECETTE.md et 8/8 démonstrations de QUESTIONS.md, rejoués avec rejouer(coups, REGLES)) ; seule limite : …
+
+-| Fin de document | Écarts connus au 08/12/2026, au-dessus de ce tableau. | Campagne de `RECETTE.md` ; « Vérifier ce règlement » |
++| Fin de document | Écarts connus au 08/12/2026, au-dessus de ce tableau. | Vérification du 08/12/2026 : 43/43 cas de `RECETTE.md` et 8/8 démonstrations de `QUESTIONS.md` rejoués ; « Vérifier ce règlement » |
+
+Le fichier est toujours entièrement en CRLF (224 lignes sur 224), et aucun autre fichier n'a changé.
+
+À corriger : la phrase que tu m'as donnée n'est pas tout à fait exacte. Les cas 01 à 03 sont des cas en mode standard, et je les ai rejoués sans REGLES, comme l'exige la recette. Le cas 03 part même de nouvelle_partie(3, 1) suivi d'appels à jouer. « Rejoués avec rejouer(coups, REGLES) » ne vaut donc que pour les 40 autres cas. Je l'ai recopiée telle quelle, comme demandé. Une formulation exacte serait par exemple : « rejoués selon le mode d'emploi de RECETTE.md (cinq règles actives, sauf cas standard) ».
+
+Dans la colonne Origine du tableau, j'ai mis des backticks autour des noms de fichiers, comme ailleurs dans le tableau. Dans la phrase « Écarts connus », j'ai gardé ton texte sans backticks.
+
+Je n'ai pas fait de commit.
+
+Lis REGLEMENT-v3.md.
+
+Tâche unique : dans la phrase « **(v3)** Écarts connus au 08/12/2026 : … »,
+remplace « rejoués avec rejouer(coups, REGLES) » par « rejoués selon le mode
+d'emploi de RECETTE.md (cinq règles actives, sauf cas standard 01 à 03) ».
+Mets les noms de fichiers de cette phrase entre backticks, comme dans le
+tableau. Ne modifie aucun autre passage, aucun autre fichier. Garde les fins
+de ligne.
+
+Ce doit être vrai : le diff ne touche que cette ligne.
+
+Montre-moi git diff --stat (fins de ligne ignorées) et le diff.
+
+J'ai modifié la phrase « Écarts connus ». Cette tâche ne touche que cette ligne, mais git diff en affiche deux, parce que la modification précédente n'a pas été commitée.
+
+git diff --stat (fins de ligne ignorées, par rapport au dernier commit a659177) :
+
+ REGLEMENT-v3.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+Diff :
+
+diff
+-**(v3)** Écarts connus au 08/12/2026 : aucun cas de recette en échec ; seule limite : …
++**(v3)** Écarts connus au 08/12/2026 : aucun cas de recette en échec (vérifié le 08/12/2026 : 43/43 cas de `RECETTE.md` et 8/8 démonstrations de `QUESTIONS.md`, rejoués selon le mode d'emploi de `RECETTE.md` (cinq règles actives, sauf cas standard 01 à 03)) ; seule limite : …
+
+-| Fin de document | … | Campagne de `RECETTE.md` ; « Vérifier ce règlement » |
++| Fin de document | … | Vérification du 08/12/2026 : 43/43 cas de `RECETTE.md` et 8/8 démonstrations de `QUESTIONS.md` rejoués ; « Vérifier ce règlement » |
+
+La ligne du tableau « Fin de document » vient de la tâche précédente, que tu n'as pas encore commitée. Je ne l'ai pas modifiée cette fois-ci. Par rapport à l'état laissé par la tâche précédente, seule la ligne « Écarts connus » a changé. Le fichier reste entièrement en CRLF (224 lignes sur 224), et aucun autre fichier n'a changé.
+
+La phrase se termine maintenant par une double parenthèse « 01 à 03)) », car la précision est imbriquée dans la parenthèse « vérifié le… ». C'est correct, mais un peu lourd. Si tu veux l'alléger, on peut remplacer la parenthèse intérieure par un tiret ou une virgule.
+
+Je n'ai pas fait de commit.
+
+Lis AGENTS.md, jeu.py et le format des tableaux de RECETTE.md.
+
+Tâche unique : crée BONUS.md à la racine. Pour chacun des deux bonus : ce
+qu'il fait en 2 phrases, comment le déclencher, puis un tableau de recette
+(N°, Situation de départ, Saisies, Attendu, Observé, ✓/✗, Écrit le).
+Laisse Observé et ✓/✗ vides ; Écrit le = 08/12/2026.
+Utilise exactement nos cas, sans en ajouter ni en reformuler le sens :
+
+Bonus 1 — Annuler (saisie u), en mode deux joueurs uniquement :
+B1-1 : menu 1, saisies 3, 4, u → X seul en [5][3], au joueur O, historique [3].
+B1-2 : menu 1, saisie u sur une partie vide → message de refus, grille vide,
+       au joueur X, pas de plantage.
+B1-3 : menu 1, saisies 0, 0, -1, u → X en [5][0], O en [4][0], au joueur X,
+       historique [0, 0].
+
+Bonus 2 — Sauvegarder (saisie s) puis reprendre (option 4 du menu),
+fichier partie.json dans le dossier du jeu :
+B2-1 : menu 1, saisies 0, 0, -1, s, puis fin d'entrée ; menu 4 → O seul en
+       [5][0], au joueur O, historique [0, 0, -1], la partie continue.
+B2-2 : menu 4 sans partie.json, ou avec un partie.json illisible → message
+       d'erreur, retour au menu, pas de plantage.
+
+Ne crée ni ne modifie aucun fichier .py. N'écris aucun code.
+
+Ce doit être vrai : BONUS.md contient exactement 5 cas, et leurs attendus
+sont ceux ci-dessus.
+
+Montre-moi BONUS.md en entier.
+
+J'ai créé BONUS.md à la racine. Il contient exactement 5 cas, avec tes attendus sans changement de sens. Je n'ai touché à aucun fichier .py. Voici le fichier en entier :
+
+markdown
+# Puissance 4 augmenté — bonus
+
+Rédigé le **08/12/2026**. Au 08/12/2026, aucun des deux bonus n'est codé dans `jeu.py` : les attendus ci-dessous sont écrits avant le code. Les colonnes Observé et ✓/✗ restent vides tant que les cas n'ont pas été vérifiés.
+
+Notation : colonnes 0 à 6, ligne 0 en haut, ligne 5 en bas ; retirer en colonne `c` se note `-(c+1)`. « Menu 1 » désigne l'option « Deux joueurs » du menu de `jeu.py`.
+
+## Bonus 1 — Annuler
+
+La saisie `u` annule le dernier coup joué, retrait compris, et redonne la main au joueur qui l'avait joué. Ce bonus n'existe qu'en mode deux joueurs.
+
+**Déclenchement :** pendant une partie lancée par le menu 1, saisir `u` à la place d'un coup.
+
+| N° | Situation de départ | Saisies | Attendu | Observé | ✓/✗ | Écrit le |
+|---|---|---|---|---|---|---|
+| B1-1 | Menu 1, partie vide | `3`, `4`, `u` | X seul en `[5][3]`, au joueur O, historique `[3]`. | | | 08/12/2026 |
+| B1-2 | Menu 1, partie vide | `u` | Message de refus, grille vide, au joueur X, pas de plantage. | | | 08/12/2026 |
+| B1-3 | Menu 1, partie vide | `0`, `0`, `-1`, `u` | X en `[5][0]`, O en `[4][0]`, au joueur X, historique `[0, 0]`. | | | 08/12/2026 |
+
+## Bonus 2 — Sauvegarder puis reprendre
+
+La saisie `s` enregistre la partie en cours dans le fichier `partie.json`, dans le dossier du jeu. L'option 4 du menu recharge ce fichier et reprend la partie là où elle s'était arrêtée.
+
+**Déclenchement :** pendant une partie, saisir `s` à la place d'un coup pour sauvegarder ; au menu, choisir `4` pour reprendre.
+
+| N° | Situation de départ | Saisies | Attendu | Observé | ✓/✗ | Écrit le |
+|---|---|---|---|---|---|---|
+| B2-1 | Menu 1, partie vide | `0`, `0`, `-1`, `s`, puis fin d'entrée ; menu `4` | O seul en `[5][0]`, au joueur O, historique `[0, 0, -1]`, la partie continue. | | | 08/12/2026 |
+| B2-2 | Pas de `partie.json`, ou un `partie.json` illisible | Menu `4` | Message d'erreur, retour au menu, pas de plantage. | | | 08/12/2026 |
+
+Deux points à trancher en groupe avant de coder, sans rien changé aux cas :
+
+B2-1 : dans le jeu.py actuel, une fin d'entrée pendant la partie l'interrompt. Le menu reçoit ensuite la même fin d'entrée et le programme s'arrête (« Au revoir »). « Menu 4 » sous-entend donc un nouveau lancement du jeu. Si c'est bien ce que vous voulez, l'écrire dans la colonne Saisies lèverait l'ambiguïté.
+B2-2 : ce cas regroupe deux situations, fichier absent et fichier illisible. Pour le compter comme vérifié, il faudra observer les deux.
+
+Le fichier est en CRLF, comme les autres .md du dossier. Git le voit comme non suivi (?? BONUS.md), et je n'ai pas fait de commit.
+
+Lis BONUS.md.
+
+Tâche unique, deux corrections de la recette, décidées par le groupe :
+1. B2-1, colonne Saisies : « 0, 0, -1, s, puis fin d'entrée ;
+   relancer python jeu.py, puis menu 4 ».
+2. Scinde B2-2 en deux cas :
+   B2-2 | Aucun partie.json dans le dossier du jeu | Menu 4 | Message
+   d'erreur, retour au menu, pas de plantage.
+   B2-3 | Un partie.json illisible (contenu : pas du json) | Menu 4 |
+   Message d'erreur, retour au menu, pas de plantage.
+Ne modifie aucun autre cas, aucun autre fichier.
+
+Ce doit être vrai : BONUS.md contient 6 cas (B1-1 à B1-3, B2-1 à B2-3).
+
+Montre-moi le diff.
+
+J'ai fait les deux corrections. BONUS.md contient maintenant 6 cas : B1-1 à B1-3 et B2-1 à B2-3.
+
+Le fichier n'est pas encore suivi par Git, donc git diff n'affiche rien pour lui. Voici le diff entre la version d'avant (copiée juste avant la modification) et la nouvelle :
+
+diff
+--- BONUS.md (avant)
++++ BONUS.md (après)
+@@ -24,5 +24,6 @@
+ 
+ | N° | Situation de départ | Saisies | Attendu | Observé | ✓/✗ | Écrit le |
+ |---|---|---|---|---|---|---|
+-| B2-1 | Menu 1, partie vide | `0`, `0`, `-1`, `s`, puis fin d'entrée ; menu `4` | O seul en `[5][0]`, au joueur O, historique `[0, 0, -1]`, la partie continue. | | | 08/12/2026 |
+-| B2-2 | Pas de `partie.json`, ou un `partie.json` illisible | Menu `4` | Message d'erreur, retour au menu, pas de plantage. | | | 08/12/2026 |
++| B2-1 | Menu 1, partie vide | `0`, `0`, `-1`, `s`, puis fin d'entrée ; relancer `python jeu.py`, puis menu `4` | O seul en `[5][0]`, au joueur O, historique `[0, 0, -1]`, la partie continue. | | | 08/12/2026 |
++| B2-2 | Aucun `partie.json` dans le dossier du jeu | Menu `4` | Message d'erreur, retour au menu, pas de plantage. | | | 08/12/2026 |
++| B2-3 | Un `partie.json` illisible (contenu : `pas du json`) | Menu `4` | Message d'erreur, retour au menu, pas de plantage. | | | 08/12/2026 |
+
+Rien d'autre n'a changé : le fichier reste en CRLF, les cas B1 sont intacts et aucun autre fichier n'a été touché. Le exit code 1 affiché correspond seulement à diff, qui renvoie 1 quand les deux versions diffèrent.
+
+Je n'ai pas fait de commit.
+
+Lis AGENTS.md, jeu.py et BONUS.md.
+
+Implémente uniquement le bonus 1 (Annuler) dans jeu.py : en mode deux
+joueurs, la saisie u revient à l'état précédant le dernier coup.
+Conserve une pile des états précédents : les états sont immuables, n'en
+recopie aucun et ne recalcule rien.
+Ne modifie ni moteur.py ni regles.py. Pas de bibliothèque externe.
+Ne change ni le comportement des autres saisies ni le mode contre
+l'ordinateur, où u reste une saisie refusée.
+
+Ce doit être vrai : les cas B1-1, B1-2 et B1-3 de BONUS.md donnent
+exactement leur attendu.
+
+Ensuite :
+- lance jeu.py avec les saisies de chaque cas B1 en entrée simulée et
+  montre-moi les sorties ;
+- lance python -B test_socle.py moteur, python -B test_reglement.py et
+  python -B -m unittest test_fin_partie test_lot4 -v.
+Ne remplis pas encore BONUS.md.
+
+J'ai codé le bonus 1 dans jeu.py, et les trois cas B1 donnent exactement leur attendu. Je n'ai touché ni à moteur.py ni à regles.py, ni à BONUS.md, et je n'ai pas fait de commit.
+
+Fonctionnement :
+
+Pile : lancer_partie garde une pile precedents. À chaque coup accepté, elle y empile l'état d'avant tel quel, sans copie. C'est sans risque, parce que jouer() renvoie toujours un nouvel état et ne modifie jamais l'ancien.
+Saisie u : elle reprend le dernier état de la pile (pop()), sans rien recalculer. Si la pile est vide, le jeu affiche « Annulation refusée : aucun coup à annuler. » et ne change rien.
+Mode contre l'ordinateur : saisir_coup(etat) est appelé exactement comme avant, et u y reste « Saisie incorrecte ». C'était nécessaire pour test_lot4, qui remplace saisir_coup par une fonction à un seul argument.
+
+Pour afficher l'historique, j'ai ajouté h après u dans chaque saisie simulée.
+
+B1-1 (1, 3, 4, u, h, puis fin d'entrée) :
+
+Votre coup (h : historique, u : annuler) : Dernier coup annulé.
+| . . . . . . . |
+| . . . X . . . |
+Tour 2 — au joueur O de jouer.
+Historique des coups :
+[3]
+
+B1-2 (1, u, h) :
+
+Votre coup (h : historique, u : annuler) : Annulation refusée : aucun coup à annuler.
+| . . . . . . . |   (grille entièrement vide)
+Tour 1 — au joueur X de jouer.
+Historique des coups :
+[]
+
+Le programme ne plante pas : il revient ensuite au menu.
+
+B1-3 (1, 0, 0, -1, u, h) :
+
+Pop out : X retire son jeton en colonne 0.
+| O . . . . . . |   (ligne 5)
+Tour 4 — au joueur O de jouer.
+Votre coup (h : historique, u : annuler) : Dernier coup annulé.
+| O . . . . . . |   (ligne 4)
+| X . . . . . . |   (ligne 5)
+Tour 3 — au joueur X de jouer.
+Historique des coups :
+[0, 0]
+
+Ces sorties sont des extraits : seules les lignes de la grille qui contiennent des jetons apparaissent ici. Les sorties complètes sont plus haut dans l'exécution.
+
+J'ai aussi vérifié par programme l'état que renvoie lancer_partie pour chaque cas : grille, joueur et historique sont conformes, avec True pour B1-1, B1-2 et B1-3. En mode ordinateur, u donne bien « Saisie incorrecte. Entrez un nombre entier. ».
+
+Tests
+
+python -B test_socle.py moteur → 16/16
+python -B test_reglement.py → 21/21
+python -B -m unittest test_fin_partie test_lot4 -v → 7 tests, OK
+
+Limites :
+
+Invite modifiée : en mode deux joueurs, l'invite devient « Votre coup (h : historique, u : annuler) ». C'est le seul changement visible hors de u. Si vous voulez l'invite d'origine, on peut revenir dessus.
+Fin de partie : on ne peut pas annuler le coup qui termine la partie, car la boucle s'arrête dès que fini vaut True. Aucun cas de BONUS.md ne demande ce comportement.
+
+Lis AGENTS.md, jeu.py et BONUS.md.
+
+Implémente uniquement le bonus 2 dans jeu.py :
+- en mode deux joueurs, la saisie s écrit l'historique (etat["coups"]) dans
+  partie.json, dans le dossier où se trouve jeu.py (pas le dossier courant),
+  en écrasant une sauvegarde existante, puis la partie continue ;
+- l'option 4 du menu (« Reprendre une partie sauvegardée ») relit ce fichier,
+  valide son contenu avec lire_historique, reconstruit l'état avec
+  rejouer(coups, REGLES), puis poursuit la partie en mode deux joueurs ;
+  la pile d'annulation repart vide ;
+- fichier absent, illisible, ou contenant un coup illégal : message d'erreur
+  et retour au menu, sans plantage.
+Ne modifie ni moteur.py ni regles.py. Bibliothèque standard uniquement.
+Ne change pas le comportement du bonus 1, du mode contre l'ordinateur ni
+du rejeu (option 3).
+
+Ce doit être vrai : les cas B2-1, B2-2 et B2-3 de BONUS.md donnent exactement
+leur attendu, et B1-1 à B1-3 passent toujours.
+
+Ensuite :
+- lance chaque cas B1 et B2 en entrée simulée (pour B2-1, deux lancements
+  successifs de jeu.py) et montre-moi les sorties utiles ;
+- lance les quatre suites de tests ;
+- supprime le partie.json créé par tes essais, ou dis-moi qu'il reste.
+Ne remplis pas encore BONUS.md.
+
+J'exécute les cas depuis un autre dossier que celui du jeu ($HOME), pour vérifier que partie.json va bien à côté de jeu.py. B2-2 passe en premier, tant qu'aucune sauvegarde n'existe.
+
+J'ai codé le bonus 2 dans jeu.py. Les cas B2-1, B2-2 et B2-3 donnent leur attendu, B1-1 à B1-3 passent toujours, et les quatre suites de tests sont vertes. J'ai supprimé le partie.json de mes essais.
+
+Fonctionnement :
+
+Saisie s : en mode deux joueurs, elle écrit etat["coups"] dans partie.json, en écrasant l'ancienne sauvegarde, puis la partie continue.
+Emplacement du fichier : le chemin se calcule à partir de __file__. J'ai lancé tous les essais depuis un autre dossier, et le fichier a bien été créé à côté de jeu.py, pas dans le dossier courant.
+Option 4 du menu : elle lit le fichier, le valide avec lire_historique, reconstruit l'état avec rejouer(coups, REGLES), puis reprend la partie à deux joueurs. La pile d'annulation repart vide : u juste après une reprise est refusé.
+Erreurs : un fichier absent, illisible ou contenant un coup illégal affiche un message et renvoie au menu.
+
+Sorties des cas B2
+
+B2-2 (aucun partie.json, puis 4) :
+Votre choix : Aucune partie sauvegardée (…/Puissance4-Augment-/partie.json introuvable).
+Votre choix :            ← retour au menu
+B2-1, 1er lancement (1, 0, 0, -1, s, puis fin d'entrée) :
+… : Partie sauvegardée dans …/Puissance4-Augment-/partie.json.
+Partie interrompue.
+
+Contenu de partie.json : [0, 0, -1].
+
+B2-1, 2e lancement (4, h) :
+Votre choix : Partie reprise : 3 coup(s) rejoué(s).
+| O . . . . . . |      (ligne 5, le reste est vide)
+Tour 4 — au joueur O de jouer.
+Historique des coups :
+[0, 0, -1]
+B2-3 (contenu pas du json, puis 4) :
+Votre choix : Sauvegarde illisible ou invalide : Entrez une liste comme [0, 0, -1].
+Votre choix :            ← retour au menu
+
+Contrôles supplémentaires :
+
+Coup illégal : avec [0, -1] dans le fichier, le jeu affiche « Sauvegarde illisible ou invalide : coup illegal : -1 » et revient au menu.
+Mode ordinateur : s y reste « Saisie incorrecte ».
+
+B1-1 à B1-3 donnent les mêmes résultats qu'avant :
+
+B1-1 : X en [5][3], au joueur O, historique [3].
+B1-2 : « Annulation refusée », grille vide, au joueur X, historique [].
+B1-3 : X en [5][0], O en [4][0], au joueur X, historique [0, 0].
+
+Tests : socle 16/16, règlement 21/21, et test_fin_partie + test_lot4 : 7 tests OK.
+
+Nettoyage : j'ai supprimé partie.json avec ton autorisation de suppression, et aucun ne reste ni dans le dossier du jeu ni ailleurs. Le seul fichier modifié est jeu.py (59 lignes ajoutées, 10 supprimées), et il est toujours en CRLF.
+
+Changements visibles, à valider en groupe :
+
+Invite du mode 1 : elle devient « Votre coup (h : historique, u : annuler, s : sauvegarder) ».
+Menu : il affiche la ligne « 4 — Reprendre une partie sauvegardée », et le message d'erreur devient « Choisissez 1, 2, 3, 4 ou q. ».
+Message de B2-3 : il reprend celui de lire_historique, « Entrez une liste comme [0, 0, -1]. », qui se lit mal pour un fichier. On peut le remplacer par un texte propre au fichier si vous voulez.
+
+Je n'ai pas fait de commit, et BONUS.md n'est pas rempli.
+
+Lis BONUS.md et jeu.py.
+
+Tâche unique : vérifie les 6 cas de BONUS.md sur le jeu actuel et remplis
+Observé (ce que le programme affiche réellement, en une ligne), ✓ ou ✗,
+en datant l'observation du 08/12/2026.
+Ajoute aussi, à la fin de la description du bonus 1 : « Le coup qui termine
+la partie ne peut pas être annulé : la partie est finie. »
+Ne modifie aucun attendu, aucune saisie, ni aucun fichier .py.
+Si un cas échoue, laisse ✗ et écris la raison en une ligne.
+
+Ce doit être vrai : chaque observation provient d'une exécution réelle,
+lancée avec les saisies exactes de la colonne Saisies.
+
+Montre-moi le tableau rempli et le diff de BONUS.md. Supprime tout
+partie.json créé pendant la vérification.
+
+Les 6 exécutions sont conformes. Je remplis le tableau, j'ajoute la phrase au bonus 1, puis je supprime partie.json.
+
+J'ai vérifié les 6 cas sur le jeu actuel : ils sont tous conformes (✓). Chaque observation vient d'une exécution réelle, lancée avec les saisies exactes de la colonne Saisies et terminée par une fin d'entrée.
+
+Tableau rempli
+
+N°	Observé	✓/✗
+B1-1	« Dernier coup annulé. » ; X seul en [5][3] ; « Tour 2 — au joueur O de jouer. » ; historique [3].	✓
+B1-2	« Annulation refusée : aucun coup à annuler. » ; grille vide ; « Tour 1 — au joueur X de jouer. » ; pas de plantage.	✓
+B1-3	« Dernier coup annulé. » ; X en [5][0], O en [4][0] ; « Tour 3 — au joueur X de jouer. » ; historique [0, 0].	✓
+B2-1	1er lancement : « Partie sauvegardée dans …/partie.json. » (contenu [0, 0, -1]) ; 2e lancement, menu 4 : « Partie reprise : 3 coup(s) rejoué(s). », O seul en [5][0], « Tour 4 — au joueur O de jouer. », nouveau coup demandé, historique [0, 0, -1].	✓
+B2-2	« Aucune partie sauvegardée (…/partie.json introuvable). » puis le menu est réaffiché ; pas de plantage.	✓
+B2-3	« Sauvegarde illisible ou invalide : Entrez une liste comme [0, 0, -1]. » puis le menu est réaffiché ; pas de plantage.	✓
+
+Dans le fichier, chaque observation commence par « 08/12/2026 : », comme dans RECETTE.md.
+
+Diff de BONUS.md (7 lignes ajoutées, 7 supprimées) :
+
+Bonus 1 : la phrase « Le coup qui termine la partie ne peut pas être annulé : la partie est finie. » est ajoutée à la fin de la description.
+Les 6 lignes du tableau : Observé et ✓/✗ sont remplis. Aucun attendu ni aucune saisie n'a changé.
+
+Aucun fichier .py n'a changé, et BONUS.md reste en CRLF. Le partie.json créé pendant la vérification est supprimé : il n'en reste aucun.
+
+Points à relire :
+
+Introduction devenue fausse : BONUS.md dit toujours « Au 08/12/2026, aucun des deux bonus n'est codé dans jeu.py ». Je n'y ai pas touché, puisque la tâche ne le demandait pas. Une formulation possible : « les attendus ont été écrits avant le code, puis vérifiés le 08/12/2026 ».
+Historique de B1-1 à B1-3 : il est lu dans la ligne « Historique des coups » que le jeu affiche à la fin de l'entrée. Je n'ai pas ajouté h aux saisies, pour rester sur les saisies exactes du tableau.
+Chemin affiché : sur ton PC, les messages afficheront le chemin Windows complet de partie.json. Dans l'observé, je l'ai abrégé en …/partie.json.
+
+Je n'ai pas fait de commit.
+
+Lis README.md, AGENTS.md, .gitignore et la liste des fichiers du dépôt.
+
+Tâche unique : mettre la documentation à jour. Ne touche ni au code, ni aux
+règlements, ni à RECETTE.md, QUESTIONS.md, ECHECS.md ou BONUS.md.
+- README.md : retire « À venir… » et « La recette doit être relue par le
+  groupe » ; ajoute REGLEMENT-v3.md (version courante), BONUS.md et
+  sessions/ au tableau des livrables ; documente les saisies u et s et
+  l'option 4 du menu ; indique que les règles se vérifient avec
+  rejouer(coups, REGLES).
+- AGENTS.md : supprime les mentions périmées (36 cas, ECHECS.md absent,
+  sessions/ absent, v2 « version courante ») et indique que
+  REGLEMENT-v3.md est la version courante et que BONUS.md décrit deux bonus
+  dans jeu.py. Ne réécris pas le reste.
+- .gitignore : ajoute la ligne partie.json.
+Garde les fins de ligne actuelles de chaque fichier.
+
+Ce doit être vrai : chaque fichier cité dans README.md existe, et aucune
+phrase de README.md ou d'AGENTS.md ne contredit l'état actuel du dépôt.
+
+Vérifie ces deux points, puis montre-moi git diff --stat (fins de ligne
+ignorées) et le diff des trois fichiers.
+
+J'ai mis à jour les trois fichiers. Les deux vérifications passent, avec trois réserves à lire en bas.
+
+Vérification 1 : les fichiers cités dans README.md existent tous, sauf partie.json, qui est absent par conception. Le jeu ne le crée qu'avec la saisie s, et git check-ignore confirme qu'il est bien ignoré par la nouvelle ligne de .gitignore. sessions/<prénom>/ existe sous la forme sessions/Rayhan/.
+
+Vérification 2 : aucune mention périmée ne reste. Aucune occurrence de « 36 cas », « restent absents », « absence d'ECHECS », « À venir », « doit être relue », « v2 (version courante) » ni « Couverture à compléter » dans README.md et AGENTS.md. J'ai aussi relu chaque nouvelle phrase contre le code et le dépôt : u et s refusés contre l'ordinateur, emplacement de partie.json, comportement de l'option 4, rejouer(coups) en mode standard.
+
+git diff --stat (fins de ligne ignorées) :
+
+ .gitignore |  1 +
+ AGENTS.md  |  9 +++++----
+ README.md  | 27 +++++++++++++++++++++------
+ 3 files changed, 27 insertions(+), 10 deletions(-)
+
+Le diff complet est affiché plus haut. En résumé :
+
+.gitignore : ajout de la ligne partie.json.
+AGENTS.md :
+La ligne « Règlement » cite la v1 (remise), la v2 (conservée intacte) et la v3 (version courante), et demande de lire la v3.
+J'ai supprimé la phrase « Les mentions 36 cas et absence d'ECHECS… », les deux phrases sur les 36 cas et la « Couverture à compléter », ainsi que « ECHECS.md et sessions/ restent absents ».
+J'ai ajouté une puce « Mise à jour du 08/12/2026 » : v3 courante, les deux bonus de BONUS.md, et sessions/. Le reste du fichier n'a pas changé.
+README.md :
+Le tableau des livrables gagne trois lignes : REGLEMENT-v3.md (version courante), BONUS.md et sessions/<prénom>/.
+« À venir… » et « La recette doit être relue… » sont retirés.
+J'ai ajouté une phrase sur rejouer(coups, REGLES), l'option 4 dans la description du menu et un paragraphe sur u, s et l'option 4. La phrase de fin mentionne que partie.json est exclu du dépôt.
+
+Les trois fichiers restent entièrement en CRLF. Je n'ai touché ni au code, ni aux règlements, ni à RECETTE.md, QUESTIONS.md, ECHECS.md ou BONUS.md.
+
+Réserves :
+
+sessions/ n'est pas encore suivi par Git (?? sessions/). Pour que le README ne contredise pas main une fois poussé, il faut ajouter sessions/Rayhan/ au commit. Le nom du fichier contient « & » et des espaces : sous Windows ça passe, mais pensez à le mettre entre guillemets dans les commandes Git.
+
+SUIVI.md n'a aucune entrée pour le 08/12. Sa première entrée date du 20/11, alors qu'AGENTS.md y renvoie pour « les preuves et limites actuelles ». Rien n'y est faux, mais le travail d'aujourd'hui n'y est pas consigné.
+
+Tâche unique, sans rien modifier : vérifie que le dépôt est prêt à rendre.
+1. python -B test_socle.py moteur → 16/16 ;
+2. python -B test_reglement.py → 21/21 ;
+3. python -B -m unittest test_fin_partie test_lot4 -v → tout passe ;
+4. REGLEMENT-v1.md et REGLEMENT-v2.md identiques à leur version du commit
+   b937682 (fins de ligne ignorées) ;
+5. sessions/ contient un dossier par membre ayant rendu des journaux :
+   liste-les avec leur nombre de fichiers ;
+6. aucun import hors bibliothèque standard dans moteur.py, regles.py, jeu.py ;
+7. git status est propre et la branche locale est à jour avec origin/main.
+Montre-moi le résultat de chaque point, sans rien corriger.
+
+Les points 1 à 6 sont bons. Pour le point 7, je n'ai pu confirmer qu'une moitié : je n'ai pas pu joindre GitHub depuis ici. Je n'ai rien modifié.
+
+Point	Résultat
+1. test_socle.py moteur	16/16 tests du socle passent ✓
+2. test_reglement.py	21/21 tests du règlement passent ✓
+3. test_fin_partie + test_lot4	7 tests, tous ok, résultat OK ✓
+4. v1 et v2 comparés à b937682	REGLEMENT-v1.md et REGLEMENT-v2.md identiques. Aucun commit ne les a touchés depuis b937682 ✓
+5. sessions/	Un seul dossier : sessions/Rayhan/, 1 fichier (Prompt Seance 1 & 2.txt), suivi par Git
+6. Imports	moteur.py : aucun ; regles.py : moteur ; jeu.py : json, os, random, moteur, regles. Aucun import hors bibliothèque standard ✓
+7. Git	main, « working tree clean », « up to date with 'origin/main' » ; HEAD = origin/main = 5d98858, 0 commit d'avance, 0 de retard ✓ en local
+
+Ce qui reste à vérifier avant de rendre :
+
+Point 5 : le groupe compte quatre membres, mais seul Rayhan a un dossier, avec un seul fichier. Si Adnane, Adam et Valentin doivent rendre leurs journaux, ils manquent encore.
+Point 7 : « à jour » compare main à la copie locale de origin/main, telle qu'elle était au dernier git fetch. Ma tentative de lire le dépôt GitHub (git ls-remote, sans rien modifier) a été refusée par le proxy (HTTP 403). Je ne peux donc pas exclure qu'un membre ait poussé depuis. Sur ton PC, git fetch puis git status le confirmera.
