@@ -1,7 +1,7 @@
 # Puissance 4 augmenté — règlement v3
 Groupe : Rayhan DAHMANI, Adnane BOUCHEHITE, Adam ZEKARI, Valentin PREVOT    Date : 08/12/2026
 
-Cette version reprend `REGLEMENT-v1.md` (conservé intact) et y intègre ce qui a été tranché en séance 4 : les réponses aux huit questions de `QUESTIONS.md` et les écarts découverts pendant la recette. Chaque ajout est marqué **(v2)** et renvoie à sa question (Q1 à Q8) ou à son cas de `RECETTE.md`. La liste complète est en fin de document.
+Cette version reprend `REGLEMENT-v2.md` (conservé intact) et décrit le jeu tel qu'il est rendu le 08/12/2026. Chaque ajout est marqué **(v3)** ; la liste est en fin de document, dans « Changements depuis la v2 ».
 
 ## Jeu de base
 Puissance 4 standard, grille 7 × 6. Les règles ci-dessous s'y ajoutent.
@@ -17,7 +17,7 @@ Puissance 4 standard, grille 7 × 6. Les règles ci-dessous s'y ajoutent.
 - **Fins de partie nulles ajoutées** : au coup n° 84 (2 × colonnes × lignes) sans vainqueur ; ou si la grille est pleine et que le joueur dont c'est le tour n'a aucun jeton sur la ligne du bas. **(v2)** Ces nuls ne s'appliquent que si le coup n'a fait ni gagner ni perdre : un 84e coup qui fait gagner (ou perdre) donne ce résultat, pas le match nul (Q2, cas 33).
 - **(v2) Joueur en fin de partie** : si la partie se termine à `APRES_COUP` (victoire, défaite ou nul par priorités), `joueur` reste celui qui vient de jouer, car la main n'est pas passée. Si elle se termine par un nul de `FIN_DE_TOUR` (84 coups ou grille pleine), la main est déjà passée et `joueur` est l'adversaire (cas 27 et 35). La v1 ne le précisait pas ; le premier code passait la main avant de vérifier la victoire (cas 27, échec puis correction).
 
-## (v3) Vérifier ce règlement
+## **(v3)** Vérifier ce règlement
 - Les cinq règles s'appliquent avec `rejouer(coups, REGLES)`, où `REGLES` vient de `regles.py`.
 - `rejouer(coups)` sans second argument joue le Puissance 4 standard.
 - Les règles actives sont un réglage global : `gagnant(etat)` répond selon les règles activées en dernier. C'est un écart assumé.
@@ -45,7 +45,7 @@ Puissance 4 standard, grille 7 × 6. Les règles ci-dessous s'y ajoutent.
 
 **Déclenchement :** À `FIN_DE_TOUR`, juste après le changement de joueur ; la pose du gris n'est pas un coup et n'est pas ajoutée à `coups`.
 
-**Cas limite :** Si la colonne prévue est pleine, le gris va dans la colonne suivante de la séquence, et si les colonnes 1, 3 et 5 sont pleines, aucun gris n'est posé. Le k-ième gris (après le coup n° 15·k) vise toujours la colonne `[1, 3, 5][(k-1) % 3]`. **(v2)** Un gris non posé ne décale pas la séquence : le suivant garde sa colonne prévue (Q3, cas 34). Si le coup n° 15·k fait gagner ou perdre, la partie est finie et aucun gris n'est posé (Q8, cas 31). (v3) Dans la séquence, la colonne qui suit la colonne 5 est la colonne 1.
+**Cas limite :** Si la colonne prévue est pleine, le gris va dans la colonne suivante de la séquence, et si les colonnes 1, 3 et 5 sont pleines, aucun gris n'est posé. Le k-ième gris (après le coup n° 15·k) vise toujours la colonne `[1, 3, 5][(k-1) % 3]`. **(v2)** Un gris non posé ne décale pas la séquence : le suivant garde sa colonne prévue (Q3, cas 34). Si le coup n° 15·k fait gagner ou perdre, la partie est finie et aucun gris n'est posé (Q8, cas 31). **(v3)** Dans la séquence, la colonne qui suit la colonne 5 est la colonne 1.
 
 **Interagit avec :** gravité, Règle 1, Règle 3, Règle 4, Règle 5
 
@@ -207,4 +207,18 @@ Les suites longues des questions Q2, Q3 et Q6 (`V84`, `P60`, `N53`) sont recopi�
 | Interactions déclarées | Deux lignes ajoutées (limite de 84 coups, colonnes 1, 3, 5 pleines) ; renvois aux cas pour les autres ; précision géométrique pour « 4 et 5 ». | Q2, Q3 ; cas 36 |
 | Exemples de référence | Quatre exemples ajoutés. | Cas 28, 30, 31, 32 |
 
-(v3) Toutes les interactions déclarées ont au moins un cas de recette : voir le tableau de couverture de RECETTE.md (cas 37 à 43).
+**(v3)** Toutes les interactions déclarées ont au moins un cas de recette : voir le tableau de couverture de RECETTE.md (cas 37 à 43).
+
+## Changements depuis la v2
+
+**(v3)** Écarts connus au 08/12/2026 : aucun cas de recette en échec ; seule limite : les règles actives sont un réglage global (voir « Vérifier ce règlement »).
+
+| Où | Changement | Origine |
+|---|---|---|
+| En-tête | Titre « règlement v3 » et date du 08/12/2026. | Rendu du 08/12/2026 |
+| Introduction | La v3 reprend la v2, conservée intacte ; ajouts marqués **(v3)**, listés dans ce tableau. | Rendu du 08/12/2026 |
+| Section « Vérifier ce règlement » (nouvelle, après « Jeu de base ») | Activation des cinq règles par `rejouer(coups, REGLES)` ; `rejouer(coups)` seul = Puissance 4 standard ; règles actives globales pour `gagnant(etat)`, écart assumé ; `tour` vaut toujours `len(coups) + 1`. | Exécutions du 08/12/2026 |
+| Règle 2, cas limite | Dans la séquence, la colonne qui suit la colonne 5 est la colonne 1. | Code existant (`_r2_fin_de_tour`), vérifié le 08/12/2026 par une partie rejouée de 45 coups |
+| Interactions déclarées, « 2 et 3/4/5 », arrivée d'un gris | Un gris qui remplit la dernière case ne donne le nul que si le joueur dont c'est le tour n'a aucun jeton sur la ligne du bas ; sinon la partie continue. Remplace « on applique le match nul de `FIN_DE_TOUR` ». | Décision du groupe ; cas 39 |
+| Fin de « Changements depuis la v1 » | La liste des interactions sans cas de recette est remplacée : toutes en ont au moins un. | Couverture de `RECETTE.md` ; cas 37 à 43 |
+| Fin de document | Écarts connus au 08/12/2026, au-dessus de ce tableau. | Campagne de `RECETTE.md` ; « Vérifier ce règlement » |
