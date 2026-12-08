@@ -1,6 +1,6 @@
 # Puissance 4 augmenté — bonus
 
-Rédigé le **08/12/2026**. Les attendus ci-dessous ont été écrits avant le code (commit de BONUS.md antérieur à celui de jeu.py), puis vérifiés le 08/12/2026. B1-1 et B2-1 rejoués à la main par <Rayhan> le 08/12/2026 : conformes. Les colonnes Observé et ✓/✗ restent vides tant que les cas n'ont pas été vérifiés.
+Rédigé le 08/12/2026. Les attendus ci-dessous ont été écrits avant le code (commit de BONUS.md antérieur à celui de jeu.py), puis vérifiés le 08/12/2026. B1-1 et B2-1 rejoués à la main par Rayhan le 08/12/2026 : conformes.
 
 Notation : colonnes 0 à 6, ligne 0 en haut, ligne 5 en bas ; retirer en colonne `c` se note `-(c+1)`. « Menu 1 » désigne l'option « Deux joueurs » du menu de `jeu.py`.
 

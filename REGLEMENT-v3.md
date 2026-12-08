@@ -1,5 +1,5 @@
 # Puissance 4 augmenté — règlement v3
-Groupe : Rayhan DAHMANI, Adnane BOUCHEHITE, Adam ZEKARI, Valentin PREVOT    Date : 08/12/2026
+Groupe : Rayhan DAHMANI, Adnane BOUCHEHIT, Adam ZEKARI, Valentin PREVOT    Date : 08/12/2026
 
 Cette version reprend `REGLEMENT-v2.md` (conservé intact) et décrit le jeu tel qu'il est rendu le 08/12/2026. Chaque ajout est marqué **(v3)** ; la liste est en fin de document, dans « Changements depuis la v2 ».
 
