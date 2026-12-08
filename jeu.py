@@ -6,6 +6,8 @@ import random
 from moteur import activer_regles, coups_possibles, gagnant, jouer, nouvelle_partie, rejouer
 from regles import REGLES, decrire_evenements
 
+ANNULER = "u"  # bonus 1 : saisie qui annule le dernier coup (mode deux joueurs)
+
 
 def afficher_grille(etat):
     """Affiche l'état sans le modifier, avec la ligne 0 en haut."""
@@ -19,15 +21,22 @@ def afficher_grille(etat):
         print(f"Tour {etat['tour']} — au joueur {etat['joueur']} de jouer.")
 
 
-def saisir_coup(etat):
-    """Redemande un entier jusqu'à obtenir un coup autorisé par le moteur."""
+def saisir_coup(etat, annulation=False):
+    """Redemande un entier jusqu'à obtenir un coup autorisé par le moteur.
+
+    Avec `annulation`, la saisie u renvoie ANNULER au lieu d'un coup.
+    """
     autorises = coups_possibles(etat)
     print("Coups possibles : " + ", ".join(str(coup) for coup in autorises))
+    invite = "Votre coup (h : historique, u : annuler) : " if annulation \
+        else "Votre coup (h : historique) : "
     while True:
-        saisie = input("Votre coup (h : historique) : ").strip()
+        saisie = input(invite).strip()
         if saisie.lower() == "h":
             afficher_historique(etat)
             continue
+        if annulation and saisie.lower() == ANNULER:
+            return ANNULER
         try:
             coup = int(saisie)
         except ValueError:
@@ -91,18 +100,31 @@ def lancer_partie(ordinateur=False):
     ))
     print("Pose : 0 à 6. Pop out : -1 pour la colonne 0, jusqu'à -7 pour la colonne 6.")
     afficher_grille(etat)
+    # Bonus 1 : pile des états précédents. jouer() renvoie toujours un nouvel
+    # état sans modifier l'ancien : on empile l'ancien tel quel, sans copie.
+    precedents = []
 
     while not etat["fini"]:
         try:
             if ordinateur and etat["joueur"] == "O":
                 coup = random.choice(coups_possibles(etat))
                 print(f"L'ordinateur joue : {coup}")
-            else:
+            elif ordinateur:
                 coup = saisir_coup(etat)
+            else:
+                coup = saisir_coup(etat, annulation=True)
         except (EOFError, KeyboardInterrupt):
             print("\nPartie interrompue.")
             afficher_historique(etat)
             return etat
+        if coup == ANNULER:
+            if not precedents:
+                print("Annulation refusée : aucun coup à annuler.")
+            else:
+                etat = precedents.pop()
+                print("Dernier coup annulé.")
+            afficher_grille(etat)
+            continue
         try:
             nouvel_etat = jouer(etat, coup)
         except ValueError:
@@ -110,6 +132,7 @@ def lancer_partie(ordinateur=False):
             continue
         for message in decrire_evenements(etat, coup, nouvel_etat):
             print(message)
+        precedents.append(etat)
         etat = nouvel_etat
         afficher_grille(etat)
 
