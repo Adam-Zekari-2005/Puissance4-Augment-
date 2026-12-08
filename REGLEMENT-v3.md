@@ -102,7 +102,7 @@ Puissance 4 standard, grille 7 × 6. Les règles ci-dessous s'y ajoutent.
 | 2 et 3/4/5 | Gris au milieu d'un motif | Il interrompt l'alignement, invalide le carré et n'est jamais le jeton « adverse » d'un sandwich. |
 | 2 et fin de partie | Le 15e coup fait gagner ou perdre | La partie est finie : aucun gris n'est posé. **(v2)** Cas 31 (Q8). |
 | **(v2)** 2 et colonnes pleines | Un gris est dû alors que les colonnes 1, 3 et 5 sont pleines | Aucun gris ; le gris suivant garde sa colonne prévue (Q3, cas 34). |
-| 2 et 3/4/5 | Arrivée d'un gris | Elle ne peut créer aucun alignement, carré ou sandwich : elle ne fait ni gagner ni perdre. Si elle remplit la dernière case, on applique le match nul de `FIN_DE_TOUR`. |
+| 2 et 3/4/5 | Arrivée d'un gris | Elle ne peut créer aucun alignement, carré ou sandwich : elle ne fait ni gagner ni perdre. **(v3)** Si le gris remplit la dernière case, la partie n'est nulle que si le joueur dont c'est le tour n'a aucun jeton sur la ligne du bas ; sinon elle continue (cas 39). |
 | 3 et 4 | Un coup forme un carré et 5 alignés pour le même joueur | Défaite (la Règle 4 passe avant). **(v2)** Cas 28 (Q1). |
 | 4 et 5 | Un coup forme un sandwich et 5 alignés pour le même joueur | Défaite (la Règle 4 passe avant). **(v2)** Cas 36 : les cinq alignés sont alors forcément en diagonale (un sandwich horizontal et cinq alignés sur la même ligne ne tiennent pas dans 7 colonnes). |
 | 4 et base | Un coup forme un alignement de 4 et un autre de 5 ou plus | Défaite (la Règle 4 passe avant). |
